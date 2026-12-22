@@ -1,0 +1,20 @@
+{
+  "qwen3:1.7b": {
+    "phrases": 24,
+    "depart": "24/24",
+    "destination": "24/24",
+    "preference": "24/24",
+    "tout_correct": "24/24",
+    "temps_median_s": 0.51,
+    "temps_max_s": 0.61
+  },
+  "gemma3:4b": {
+    "phrases": 24,
+    "depart": "24/24",
+    "destination": "24/24",
+    "preference": "24/24",
+    "tout_correct": "24/24",
+    "temps_median_s": 5.69,
+    "temps_max_s": 21.88
+  }
+}

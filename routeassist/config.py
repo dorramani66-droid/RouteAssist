@@ -13,7 +13,7 @@ def _lire(nom: str, defaut: str) -> str:
 
 
 OLLAMA_URL = _lire("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-OLLAMA_MODELE = _lire("OLLAMA_MODELE", "gemma3:4b")
+OLLAMA_MODELE = _lire("OLLAMA_MODELE", "qwen3:1.7b")
 OLLAMA_DELAI = 120  # le premier appel charge le modèle en mémoire
 
 WHISPER_MODELE = _lire("WHISPER_MODELE", "small")
