@@ -97,8 +97,8 @@ def localiser():
         # Le choix fait entre homonymes reste valable pour un lieu qui n'a pas changé.
         for cle, liste in (("choix_depart", "departs"), ("choix_arrivee", "arrivees")):
             if anciens.get(liste) != etat.lieux[liste]:
-                etat.pop(cle, None)
-        etat.pop("choix_trajet", None)
+                etat[cle] = 0  # effacer la clé laisserait l'ancien choix affiché dans le navigateur
+        etat.choix_trajet = 0
 
 
 def choisir_lieu(titre: str, lieux: list[Lieu], cle: str) -> Lieu:
@@ -132,7 +132,7 @@ def afficher_trajet():
     if etat.calcul is None or etat.calcul[0] != cle:
         with st.spinner("Calcul de l'itinéraire…"):
             resultat = tenter(itineraire.comparer, *cle)
-        etat.pop("choix_trajet", None)
+        etat.choix_trajet = 0
         etat.calcul = (cle, resultat) if resultat else None
     if etat.calcul is None:
         return
@@ -147,7 +147,7 @@ def afficher_trajet():
             format_func=lambda i: f"{nom_trajet(resultat, i)} : {km(trajets[i])}, "
                                   f"{instructions.duree_lisible(trajets[i].duree)}")
     trajet = trajets[choisi]
-    a, b, c = st.columns(3)
+    a, b, c = st.columns([2, 4, 2])
     a.metric("Distance", km(trajet))
     b.metric("Durée estimée", instructions.duree_lisible(trajet.duree))
     c.metric("Préférence", PREFERENCES[resultat.preference])

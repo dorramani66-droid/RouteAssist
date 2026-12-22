@@ -39,5 +39,6 @@ def creer_carte(depart: Lieu | None = None, arrivee: Lieu | None = None,
     points += [(x.lat, x.lon) for x in (depart, arrivee) if x]
     if points:
         lats, lons = zip(*points)
-        carte.fit_bounds([(min(lats), min(lons)), (max(lats), max(lons))], max_zoom=15)
+        carte.fit_bounds([(min(lats), min(lons)), (max(lats), max(lons))], max_zoom=15,
+                         padding=(40, 40))  # les épingles dépassent des points
     return carte

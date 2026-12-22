@@ -160,3 +160,8 @@ def test_ecart_et_choix_entre_rapide_et_court(app, monkeypatch):
     assert app.metric[0].value == "10,0 km"
     app.radio(key="choix_trajet").set_value(1).run()
     assert app.metric[0].value == "12,5 km"
+    # Une suite revient au trajet recommandé et l'impose aussi au navigateur.
+    monkeypatch.setattr(comprehension, "comprendre_suite", lambda t, c: Demande(preference="rapide"))
+    ecrire(app, "par le plus rapide")
+    assert app.radio(key="choix_trajet").value == 0
+    assert app.radio(key="choix_trajet").proto.set_value
