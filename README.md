@@ -26,7 +26,9 @@ Pour changer un modèle ou une adresse, copier `.env.example` en `.env`.
 
 ## Lancement
 
-Ollama et Docker Desktop doivent être ouverts. Les serveurs OSRM redémarrent avec Docker, sauf si on les a arrêtés.
+Ouvrir Ollama et Docker Desktop, puis double-cliquer sur `lancer.bat`. Il vérifie que les deux répondent et que le modèle est installé, démarre les serveurs OSRM s'ils sont arrêtés, puis ouvre l'application. En cas de problème, il affiche la cause et la solution.
+
+Sans ce fichier, si OSRM tourne déjà :
 
 ```powershell
 .venv\Scripts\python -m streamlit run app.py
@@ -66,6 +68,7 @@ La carte montre toujours le trajet le plus rapide (bleu) et le plus court (point
 | `routeassist/synthese.py` | Voix françaises de Windows (SAPI), hors ligne. |
 | `routeassist/carte.py` | Carte Leaflet avec Folium : plus rapide, plus court et variantes. |
 | `routeassist/pipeline.py` | Préchargement des modèles, fusion d'une demande partielle avec le trajet en cours, chaîne complète. |
+| `lancer.bat` et `lancer.ps1` | Lancement en un double-clic. Les vérifications sont dans `lancer.ps1`. |
 | `osrm/` | Deux profils : `rapide.lua` minimise la durée, `court.lua` la distance. `preparer.ps1` construit tout, `extraire_lexique.py` recrée le lexique. |
 
 ### Choix des modèles
@@ -106,33 +109,33 @@ Sans les 40 noms de lieux donnés en indice, `small` ne trouvait que 12 lieux su
 
 ```powershell
 .venv\Scripts\python -m evaluation.generer_audio        # voix de synthèse
-.venv\Scripts\python -m evaluation.enregistrer prenom   # votre voix, reste sur ce PC
 .venv\Scripts\python -m evaluation.evaluer              # rapport dans evaluation\resultats
 ```
 
+**La transcription a été évaluée sur des voix de synthèse uniquement** (Hortense, Julie et Paul, les voix françaises de Windows). Aucune voix humaine n'a été enregistrée pour l'évaluation : le comportement sur de vraies voix n'est donc pas connu. Le script `evaluation.enregistrer` permettrait de le faire plus tard.
+
 ### Résultats sur les 36 phrases de test
 
-Source : [rapport du 22/12/2026 à 15:51](evaluation/resultats/rapport_2026-12-22_1551.md).
+Source : [rapport du 22/12/2026 à 20:40](evaluation/resultats/rapport_2026-12-22_2040.md).
 
 | Mesure | Résultat |
 |---|---|
-| Transcription, voix de synthèse | WER 5,9 %, lieux corrects 46/57 |
-| Transcription, **voix réelles** | **non mesurée** |
+| Transcription, voix de synthèse uniquement | WER 5,9 %, lieux corrects 46/57 |
 | Extraction du départ | 34/36 |
 | Extraction de la destination | 36/36 |
 | Extraction de la préférence | 35/36 |
 | Demande entièrement correcte, texte exact | 33/36 (91,7 %) |
-| Demande entièrement correcte, après Whisper | 29/36 (80,6 %) ; 23/36 sans la correction du lexique |
+| Demande entièrement correcte, voix de synthèse après Whisper | 29/36 (80,6 %) ; 23/36 sans la correction du lexique |
 | Trajets calculés | 25/25 |
 | Trajets conformes à la préférence | 25/25 ; « court » et « rapide » diffèrent de plus de 100 m sur 19 |
-| Temps de réponse total | médiane 7,8 s, maximum 16,04 s |
+| Temps de réponse total | médiane 8,1 s, maximum 16,62 s |
 
 À savoir pour interpréter ces chiffres :
 
 - Les voix de synthèse n'ont ni accent, ni bruit, ni hésitation naturelle. Le score sur de vraies voix sera probablement moins bon.
 - Avec 36 phrases, une seule erreur déplace le score de presque 3 points.
 - Les phrases et leurs annotations ont été rédigées par l'assistant de développement et doivent être relues.
-- Une première évaluation (rapport de 15:45) a révélé que « Tataouine » menait au centre du gouvernorat, en plein désert. Le géocodage a été corrigé, puis les trajets remesurés : ils ne sont donc plus totalement indépendants du jeu de test. La transcription et la compréhension n'ont pas été modifiées entre les deux rapports.
+- Une première évaluation (rapport de 15:45) a révélé que « Tataouine » menait au centre du gouvernorat, en plein désert. Le géocodage a été corrigé, puis les trajets remesurés : ils ne sont donc plus totalement indépendants du jeu de test. La transcription et la compréhension n'ont pas été modifiées entre les rapports de 15:45 et de 15:51, ni pour les demandes de base depuis : celui de 20:40 donne les mêmes scores.
 - « Trajet calculé » ne prouve pas que le bon homonyme a été choisi. L'évaluation prend le premier ; l'application, elle, laisse choisir.
 
 ### Résultats sur les commandes de suite
@@ -151,7 +154,6 @@ Source : [rapport du 22/12/2026 à 20:18](evaluation/resultats/rapport_suites_20
 | Développement, texte exact | 16/16 |
 | **Test, texte exact** | **17/24 (70,8 %)** |
 | Test, voix de synthèse après Whisper | 16/24 (66,7 %), WER 9,3 % |
-| Test, voix réelles | non mesurée |
 | Temps médian de compréhension | 0,52 s |
 
 L'écart entre développement et test montre que la consigne généralise mal aux tournures nouvelles. Elle n'a pas été retouchée après cette mesure. Ces phrases ont aussi été rédigées par l'assistant de développement et doivent être relues.
