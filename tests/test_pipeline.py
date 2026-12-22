@@ -17,3 +17,11 @@ def test_demande_partielle_garde_le_formulaire():
 def test_hors_sujet():
     with pytest.raises(DemandeIncomprise):
         fusionner(Demande(), "X", "Y", "rapide")
+
+
+@pytest.mark.parametrize("suite, attendu", [
+    (Demande(preference="rapide"), Demande("X", "Y", "rapide")),
+    (Demande("A"), Demande("A", "Y", "court")),
+    (Demande(None, "B", "rapide"), Demande("X", "B", "rapide"))])
+def test_suite_ne_change_que_ce_qui_est_dit(suite, attendu):
+    assert fusionner(suite, "X", "Y", "court") == attendu

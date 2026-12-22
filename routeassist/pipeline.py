@@ -31,8 +31,8 @@ def prechauffer() -> None:
 
 def fusionner(nouvelle: Demande, depart: str, destination: str, preference: str) -> Demande:
     """Complète une demande partielle avec le formulaire : dire « emmène-moi à Sfax »
-    après un premier trajet change la destination et garde le reste."""
-    if not nouvelle.depart and not nouvelle.destination:
+    ou « par le plus court » après un premier trajet garde le reste."""
+    if nouvelle == Demande():
         raise DemandeIncomprise()
     partielle = not (nouvelle.depart and nouvelle.destination)
     return Demande(nouvelle.depart or depart or None,

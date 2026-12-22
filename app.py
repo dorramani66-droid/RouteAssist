@@ -8,7 +8,7 @@ from streamlit_geolocation import streamlit_geolocation
 
 from routeassist import (carte, comprehension, geocodage, instructions, itineraire, lexique,
                          pipeline, synthese, transcription)
-from routeassist.comprehension import COURT, RAPIDE
+from routeassist.comprehension import COURT, RAPIDE, Demande
 from routeassist.erreurs import ErreurRouteAssist
 from routeassist.geocodage import Lieu
 
@@ -35,10 +35,14 @@ def tenter(action, *args):
 
 
 def traiter_phrase(texte: str, vocal: bool = False):
-    """Comprend la phrase, remplit le formulaire et lance la recherche si possible."""
+    """Comprend la phrase, remplit le formulaire et lance la recherche si possible.
+    Si un trajet est déjà complet, la phrase peut n'en modifier qu'une partie."""
     etat.phrase = texte
+    en_cours = Demande(etat.depart, etat.destination, etat.preference)
+    suite = bool(etat.depart.strip() and etat.destination.strip())
     with st.spinner("Analyse de la demande…"):
-        nouvelle = tenter(comprehension.comprendre, texte)
+        nouvelle = (tenter(comprehension.comprendre_suite, texte, en_cours) if suite
+                    else tenter(comprehension.comprendre, texte))
     if nouvelle is None:
         return
     if vocal:  # Whisper déforme parfois les noms de lieux
@@ -53,7 +57,9 @@ def traiter_phrase(texte: str, vocal: bool = False):
         return
     etat.depart, etat.destination = demande.depart or "", demande.destination or ""
     etat.preference = demande.preference
-    if not nouvelle.preference:
+    if suite:
+        annoncer_changements(en_cours, demande)
+    elif not nouvelle.preference:
         st.info(f"Aucune préférence exprimée : « {PREFERENCES[demande.preference]} » est utilisé.")
     if not etat.depart:
         st.warning("Il manque le départ. Indiquez-le ci-dessous ou utilisez votre position.")
@@ -63,6 +69,15 @@ def traiter_phrase(texte: str, vocal: bool = False):
         localiser()
 
 
+def annoncer_changements(avant: Demande, apres: Demande):
+    lignes = [f"{titre} : {a} → {b}" for titre, a, b in (
+        ("Départ", avant.depart, apres.depart),
+        ("Destination", avant.destination, apres.destination),
+        ("Préférence", PREFERENCES[avant.preference], PREFERENCES[apres.preference])) if a != b]
+    st.info("Trajet modifié. " + " ; ".join(lignes) if lignes
+            else "Le trajet affiché correspond déjà à cette demande.")
+
+
 def candidats(nom: str) -> list[Lieu]:
     if nom == MA_POSITION and etat.position:
         return [etat.position]
@@ -70,7 +85,7 @@ def candidats(nom: str) -> list[Lieu]:
 
 
 def localiser():
-    etat.lieux = None
+    anciens, etat.lieux = etat.lieux or {}, None
     if not etat.depart.strip() or not etat.destination.strip():
         st.warning("Indiquez un départ et une destination.")
         return
@@ -79,8 +94,11 @@ def localiser():
         arrivees = tenter(candidats, etat.destination) if departs else None
     if departs and arrivees:
         etat.lieux = {"departs": departs, "arrivees": arrivees, "nom": etat.destination}
-        for cle in ("choix_depart", "choix_arrivee", "choix_trajet"):
-            etat.pop(cle, None)
+        # Le choix fait entre homonymes reste valable pour un lieu qui n'a pas changé.
+        for cle, liste in (("choix_depart", "departs"), ("choix_arrivee", "arrivees")):
+            if anciens.get(liste) != etat.lieux[liste]:
+                etat.pop(cle, None)
+        etat.pop("choix_trajet", None)
 
 
 def choisir_lieu(titre: str, lieux: list[Lieu], cle: str) -> Lieu:
@@ -151,6 +169,9 @@ def main():
     st.title("RouteAssist")
     st.write("Dites où vous voulez aller, par exemple : « Je veux aller de Sahloul à la gare "
              "de Sousse par le chemin le plus rapide. »")
+
+    st.caption("Ensuite, modifiez le trajet de la même façon : « par le plus court », "
+               "« plutôt à Monastir », « je pars de Msaken ».")
 
     audio = st.audio_input("Demande vocale")
     with st.form("texte", border=False):

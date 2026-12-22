@@ -39,6 +39,38 @@ Exemples :
 « Je pars de Korba. » -> {"est_un_trajet": true, "depart": "Korba", "destination": null, "preference": "aucune"}
 « Qui a gagné le match ? » -> {"est_un_trajet": false, "depart": null, "destination": null, "preference": "aucune"}"""
 
+SCHEMA_SUITE = {
+    "type": "object",
+    "properties": {
+        "modifie_le_trajet": {"type": "boolean"},
+        "depart": {"type": ["string", "null"]},
+        "destination": {"type": ["string", "null"]},
+        "preference": {"type": "string", "enum": ["rapide", "court", "aucune"]},
+    },
+    "required": ["modifie_le_trajet", "depart", "destination", "preference"],
+}
+
+CONSIGNE_SUITE = """Un trajet routier en Tunisie est déjà affiché. La personne dicte une nouvelle phrase en français pour le modifier.
+Réponds uniquement en JSON, avec seulement ce qui change :
+- modifie_le_trajet : true si la phrase change le départ, la destination ou la préférence, sinon false.
+- depart : nouveau lieu de départ (« je pars de X », « depuis X », « le départ, c'est X »). null si le départ ne change pas.
+- destination : nouveau lieu d'arrivée (« plutôt à X », « emmène-moi à X », « vers X »). null si la destination ne change pas.
+- preference : "rapide" si elle veut gagner du temps ; "court" si elle veut moins de distance ou de kilomètres ; "aucune" si elle n'en parle pas.
+Règles :
+- « Remplace X par Y » ou « Y au lieu de X » : cherche X dans le trajet affiché. Si X est le départ, depart vaut Y. Si X est la destination, destination vaut Y.
+- Recopie les noms de lieux comme dans la phrase, avec leur type (gare, aéroport, port, hôpital, médina) et sans la préposition.
+- Ne recopie jamais un lieu du trajet affiché s'il n'est pas dans la phrase.
+Exemples, avec le trajet affiché : départ Korba, destination Grombalia.
+« Par le chemin le plus court. » -> {"modifie_le_trajet": true, "depart": null, "destination": null, "preference": "court"}
+« Non, plutôt à Téboulba. » -> {"modifie_le_trajet": true, "depart": null, "destination": "Téboulba", "preference": "aucune"}
+« En fait je pars de Moknine. » -> {"modifie_le_trajet": true, "depart": "Moknine", "destination": null, "preference": "aucune"}
+« Remplace Korba par Moknine. » -> {"modifie_le_trajet": true, "depart": "Moknine", "destination": null, "preference": "aucune"}
+« Téboulba au lieu de Grombalia. » -> {"modifie_le_trajet": true, "depart": null, "destination": "Téboulba", "preference": "aucune"}
+« Va à Téboulba, et vite. » -> {"modifie_le_trajet": true, "depart": null, "destination": "Téboulba", "preference": "rapide"}
+« De Moknine à Téboulba. » -> {"modifie_le_trajet": true, "depart": "Moknine", "destination": "Téboulba", "preference": "aucune"}
+« Qui a gagné le match ? » -> {"modifie_le_trajet": false, "depart": null, "destination": null, "preference": "aucune"}
+« Merci, c'est gentil. » -> {"modifie_le_trajet": false, "depart": null, "destination": null, "preference": "aucune"}"""
+
 _POSITION = re.compile(r"^(ici|(ma |la )?position( actuelle)?|(ma )?localisation( actuelle)?)$", re.I)
 
 
@@ -82,15 +114,37 @@ def interpreter(reponse: str, phrase: str) -> Demande:
     return Demande(depart, destination, pref if pref in (RAPIDE, COURT) else None)
 
 
-def comprendre(phrase: str, modele: str | None = None) -> Demande:
-    """Analyse la phrase. Les champs non exprimés restent à None."""
-    if not phrase.strip():
-        raise DemandeIncomprise()
+def _preference_explicite(phrase: str) -> str | None:
+    """Préférence dite mot pour mot, sauf si la phrase cite les deux."""
+    court = re.search(r"\bplus courte?\b", phrase, re.I)
+    rapide = re.search(r"\bplus (rapide|vite)\b", phrase, re.I)
+    if bool(court) == bool(rapide):
+        return None
+    return COURT if court else RAPIDE
+
+
+def interpreter_suite(reponse: str, phrase: str) -> Demande:
+    """Comme interpreter, mais une préférence seule suffit. Une préférence dite mot pour mot
+    l'emporte sur le modèle, qui se trompe parfois sur une phrase aussi courte."""
+    try:
+        d = json.loads(reponse)
+        if not isinstance(d, dict):
+            raise ValueError
+    except ValueError as e:
+        raise DemandeIncomprise() from e
+    if not d.get("modifie_le_trajet"):
+        return Demande()
+    pref = _preference_explicite(phrase) or d.get("preference")
+    return Demande(_lieu(d.get("depart"), phrase), _lieu(d.get("destination"), phrase),
+                   pref if pref in (RAPIDE, COURT) else None)
+
+
+def _demander(consigne: str, message: str, schema: dict, modele: str | None) -> str:
     corps = {
         "model": modele or config.OLLAMA_MODELE,
-        "messages": [{"role": "system", "content": CONSIGNE},
-                     {"role": "user", "content": f"« {phrase.strip()} »"}],
-        "format": SCHEMA, "stream": False, "keep_alive": "30m",
+        "messages": [{"role": "system", "content": consigne},
+                     {"role": "user", "content": message}],
+        "format": schema, "stream": False, "keep_alive": "30m",
         "options": {"temperature": 0, "seed": 1, "num_ctx": 2048, "num_predict": 200},
     }
     if corps["model"].startswith("qwen3"):
@@ -105,10 +159,25 @@ def comprendre(phrase: str, modele: str | None = None) -> Demande:
     if not r.ok:
         raise OllamaIndisponible()
     try:
-        contenu = r.json()["message"]["content"]
+        return r.json()["message"]["content"]
     except (ValueError, KeyError, TypeError) as e:
         raise DemandeIncomprise() from e
-    return interpreter(contenu, phrase)
+
+
+def comprendre(phrase: str, modele: str | None = None) -> Demande:
+    """Analyse la phrase. Les champs non exprimés restent à None."""
+    if not phrase.strip():
+        raise DemandeIncomprise()
+    return interpreter(_demander(CONSIGNE, f"« {phrase.strip()} »", SCHEMA, modele), phrase)
+
+
+def comprendre_suite(phrase: str, courante: Demande, modele: str | None = None) -> Demande:
+    """Analyse une phrase qui modifie le trajet en cours. Les champs inchangés restent à None."""
+    if not phrase.strip():
+        raise DemandeIncomprise()
+    message = (f"Trajet affiché : départ {courante.depart}, destination {courante.destination}.\n"
+               f"« {phrase.strip()} »")
+    return interpreter_suite(_demander(CONSIGNE_SUITE, message, SCHEMA_SUITE, modele), phrase)
 
 
 def precharger(modele: str | None = None) -> bool:
