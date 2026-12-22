@@ -1,0 +1,14 @@
+streamlit==1.69.0
+folium==1.0.0
+streamlit-folium==0.28.1
+streamlit-geolocation==0.0.10
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+av==19.1.0
+numpy==2.5.5
+requests==2.34.2
+python-dotenv==1.2.4
+pyttsx3==2.99
+pywin32==312
+sounddevice==0.5.6
+pytest==9.2.0
