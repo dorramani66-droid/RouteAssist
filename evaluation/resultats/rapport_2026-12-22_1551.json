@@ -1,0 +1,1481 @@
+{
+ "date": "22/12/2026 15:51",
+ "modeles": {
+  "whisper": "small",
+  "ollama": "qwen3:1.7b"
+ },
+ "materiel": {
+  "systeme": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.2",
+  "processeur": "Intel(R) Core(TM) i5-10500H CPU @ 2.50GHz",
+  "ram_go": "16",
+  "gpu": "Intel(R) UHD Graphics, NVIDIA GeForce GTX 1650"
+ },
+ "audio_synthese": {
+  "enregistrements": 36,
+  "wer": 0.0588,
+  "phrases_exactes": "20/36 (55.6 %)",
+  "lieux_corrects": "46/57 (80.7 %)",
+  "demande_correcte_sans_lexique": "23/36 (63.9 %)",
+  "demande_correcte_apres_transcription": "29/36 (80.6 %)",
+  "details": [
+   {
+    "id": "t01",
+    "voix": "Hortense",
+    "reference": "Je souhaite aller de Hammam Sousse à Monastir par la route la plus rapide.",
+    "transcription": "Je souhaite aller de Hammam-Sousse à Monastir par la route la plus rapide.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t02",
+    "voix": "Julie",
+    "reference": "Trouve-moi le chemin le plus court entre Tunis et Zaghouan.",
+    "transcription": "Trouve-moi le chemin le plus court entre Tunis et Zagouan.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t03",
+    "voix": "Paul",
+    "reference": "De Gabès à Médenine en un minimum de temps.",
+    "transcription": "De Gabès à Médenine en un minimum de temps.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t04",
+    "voix": "Hortense",
+    "reference": "Je dois aller de Mahdia à El Jem en faisant le moins de distance possible.",
+    "transcription": "Je dois aller de Mahdia à El-Jem en faisant le moins de distance possible.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t05",
+    "voix": "Julie",
+    "reference": "Donne-moi l'itinéraire le plus rapide de Sidi Bou Saïd à la gare de Tunis.",
+    "transcription": "Donne-moi l'itinéraire le plus rapide de Sidi Bouzid à la gare de Tunis.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t06",
+    "voix": "Paul",
+    "reference": "On va de Port El Kantaoui à la médina de Sousse par le trajet le plus court.",
+    "transcription": "On va de Port El Cantawi à la Medina de Sousse par le trajet le plus court.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t07",
+    "voix": "Hortense",
+    "reference": "Je quitte Jendouba pour Tabarka et je veux gagner du temps.",
+    "transcription": "Je quitte Jendouba pour Tabarka et je veux gagner du temps.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t08",
+    "voix": "Julie",
+    "reference": "Départ Kasserine, arrivée Sbeïtla, distance minimale.",
+    "transcription": "Départ Kasserine, arrivée Sbeikla, Distance Minimale.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t09",
+    "voix": "Paul",
+    "reference": "Je veux aller de Bizerte à Menzel Bourguiba.",
+    "transcription": "Je veux aller de Bizerte à Menzel Bourguiba.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t10",
+    "voix": "Hortense",
+    "reference": "Peux-tu m'indiquer la route entre Hammamet et Zaghouan ?",
+    "transcription": "Peux-tu m'indiquer la route entre Hammamet et Zagouan ?",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t11",
+    "voix": "Julie",
+    "reference": "Je me trouve à Tozeur et j'aimerais visiter Nefta.",
+    "transcription": "Je me trouve à Tozeur et j'aimerais visiter Nefta.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t12",
+    "voix": "Paul",
+    "reference": "Calcule un itinéraire de l'aéroport de Monastir jusqu'à Sousse.",
+    "transcription": "Calcule un itinéraire de l'aéroport de Monastir jusqu'à Sousse.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t13",
+    "voix": "Hortense",
+    "reference": "Comment on fait pour aller de Sfax à Kairouan en voiture ?",
+    "transcription": "Comment on fait pour aller de Sfax à Kairouan en voiture ?",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t14",
+    "voix": "Julie",
+    "reference": "Guide-moi du Bardo jusqu'à La Goulette.",
+    "transcription": "Guide-moi du bardo jusqu'à la goulette.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t15",
+    "voix": "Paul",
+    "reference": "J'aimerais arriver à Kairouan en partant de Msaken, le plus vite possible.",
+    "transcription": "J'aimerais arriver à Kairouan en partant de M'saken, le plus vite possible.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t16",
+    "voix": "Hortense",
+    "reference": "Amène-moi à Nabeul depuis Kélibia par la route la plus courte.",
+    "transcription": "Amène-moi à Nabeul depuis Kélibia par la route la plus courte.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t17",
+    "voix": "Julie",
+    "reference": "Je veux rejoindre Tataouine à partir de Zarzis.",
+    "transcription": "Je veux rejoindre Tataouine à partir de Zarzis.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t18",
+    "voix": "Paul",
+    "reference": "Pour aller au Kef depuis Tunis, quel est le trajet le plus rapide ?",
+    "transcription": "Pour aller au kef depuis Tunis, quel est le trajet le plus rapide ?",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t19",
+    "voix": "Hortense",
+    "reference": "Destination Sfax, je pars de Gafsa, et je veux économiser des kilomètres.",
+    "transcription": "Destination Sfax, je pars de Gafsa et je veux économiser des kilomètres.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t20",
+    "voix": "Julie",
+    "reference": "Conduis-moi à la gare de Monastir.",
+    "transcription": "Conduis-moi à la gare de Monastir.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t21",
+    "voix": "Paul",
+    "reference": "Je dois être à l'aéroport d'Enfidha au plus vite.",
+    "transcription": "Je dois être à l'aéroport d'Anfidea au plus vite.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t22",
+    "voix": "Hortense",
+    "reference": "Quel est le chemin le plus court pour aller à Hammamet ?",
+    "transcription": "Quel est le chemin le plus court pour aller à Hammamet ?",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t23",
+    "voix": "Julie",
+    "reference": "Depuis ma position actuelle, je veux aller à Mahdia.",
+    "transcription": "Depuis ma position actuelle, je veux aller à Mahdia.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t24",
+    "voix": "Paul",
+    "reference": "Je suis actuellement à Hammam-Lif.",
+    "transcription": "Je suis actuellement à Hammam-Lif.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t25",
+    "voix": "Hortense",
+    "reference": "Je pars de Béja par le chemin le plus court.",
+    "transcription": "Je pars de Béjia par le chemin le plus court.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t26",
+    "voix": "Julie",
+    "reference": "Mon point de départ est la gare de Sfax.",
+    "transcription": "Mon point de départ est la gare de Sfax.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t27",
+    "voix": "Paul",
+    "reference": "Salut, euh, je suis à Sousse là et faudrait que j'aille à Tunis vite fait.",
+    "transcription": "Salut eux, je suis à Sousla et faudrait que j'aille à Tunis vite fait.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t28",
+    "voix": "Hortense",
+    "reference": "Alors voilà, je voudrais, enfin, aller à Monastir, et je pars de Sahloul.",
+    "transcription": "Alors voilà, je voudrais, enfin, aller à Monastir et je pars de Saloul.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t29",
+    "voix": "Julie",
+    "reference": "Dis, tu peux me trouver la route la plus courte, euh, de Gabès à Matmata ?",
+    "transcription": "Dis, tu peux me trouver la route la plus courte, E, de Gabès à Matemata.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t30",
+    "voix": "Paul",
+    "reference": "Bon, on est à Douz, on veut aller à Kébili, et on n'a pas beaucoup de temps.",
+    "transcription": "Bon, on est à 12, on veut aller à Kebili, et on n'a pas beaucoup de temps.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t31",
+    "voix": "Hortense",
+    "reference": "Je veux aller à Bizerte depuis Tunis, euh non, depuis l'Ariana.",
+    "transcription": "Je veux aller à Bizerte depuis Tunis, E non, depuis L'Ariana.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t32",
+    "voix": "Julie",
+    "reference": "De Sousse à Kairouan par le plus rapide, non finalement par le plus court.",
+    "transcription": "De Sousse à Kairouan par le plus rapide, non finalement par le plus court.",
+    "erreur": null,
+    "demande_correcte": false
+   },
+   {
+    "id": "t33",
+    "voix": "Paul",
+    "reference": "Quelle heure est-il ?",
+    "transcription": "Quelle heure est-il ?",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t34",
+    "voix": "Hortense",
+    "reference": "Mets de la musique s'il te plaît.",
+    "transcription": "Mais de la musique s'il te plaît ?",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t35",
+    "voix": "Julie",
+    "reference": "J'ai passé de bonnes vacances à Djerba.",
+    "transcription": "J'ai passé de bonnes vacances à Gerba.",
+    "erreur": null,
+    "demande_correcte": true
+   },
+   {
+    "id": "t36",
+    "voix": "Paul",
+    "reference": "Combien font douze fois huit ?",
+    "transcription": "Combien font 12 x 8 ?",
+    "erreur": null,
+    "demande_correcte": true
+   }
+  ]
+ },
+ "audio_reel": "non mesurée",
+ "comprehension": {
+  "depart": "34/36 (94.4 %)",
+  "destination": "36/36 (100.0 %)",
+  "preference": "35/36 (97.2 %)",
+  "demande_entiere": "33/36 (91.7 %)",
+  "par_categorie": {
+   "complete": "8/8 (100.0 %)",
+   "sans_preference": "6/6 (100.0 %)",
+   "ordre_inverse": "5/5 (100.0 %)",
+   "depart_absent": "3/4 (75.0 %)",
+   "destination_absente": "2/3 (66.7 %)",
+   "oral": "4/4 (100.0 %)",
+   "correction": "1/2 (50.0 %)",
+   "hors_sujet": "4/4 (100.0 %)"
+  },
+  "details": [
+   {
+    "id": "t01",
+    "texte": "Je souhaite aller de Hammam Sousse à Monastir par la route la plus rapide.",
+    "attendu": {
+     "depart": "Hammam Sousse",
+     "destination": "Monastir",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Hammam Sousse",
+     "destination": "Monastir",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t02",
+    "texte": "Trouve-moi le chemin le plus court entre Tunis et Zaghouan.",
+    "attendu": {
+     "depart": "Tunis",
+     "destination": "Zaghouan",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Tunis",
+     "destination": "Zaghouan",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t03",
+    "texte": "De Gabès à Médenine en un minimum de temps.",
+    "attendu": {
+     "depart": "Gabès",
+     "destination": "Médenine",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Gabès",
+     "destination": "Médenine",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t04",
+    "texte": "Je dois aller de Mahdia à El Jem en faisant le moins de distance possible.",
+    "attendu": {
+     "depart": "Mahdia",
+     "destination": "El Jem",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Mahdia",
+     "destination": "El Jem",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t05",
+    "texte": "Donne-moi l'itinéraire le plus rapide de Sidi Bou Saïd à la gare de Tunis.",
+    "attendu": {
+     "depart": "Sidi Bou Saïd",
+     "destination": "gare de Tunis",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Sidi Bou Saïd",
+     "destination": "gare de Tunis",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t06",
+    "texte": "On va de Port El Kantaoui à la médina de Sousse par le trajet le plus court.",
+    "attendu": {
+     "depart": "Port El Kantaoui",
+     "destination": "médina de Sousse",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Port El Kantaoui",
+     "destination": "médina de Sousse",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t07",
+    "texte": "Je quitte Jendouba pour Tabarka et je veux gagner du temps.",
+    "attendu": {
+     "depart": "Jendouba",
+     "destination": "Tabarka",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Jendouba",
+     "destination": "Tabarka",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t08",
+    "texte": "Départ Kasserine, arrivée Sbeïtla, distance minimale.",
+    "attendu": {
+     "depart": "Kasserine",
+     "destination": "Sbeïtla",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Kasserine",
+     "destination": "Sbeïtla",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t09",
+    "texte": "Je veux aller de Bizerte à Menzel Bourguiba.",
+    "attendu": {
+     "depart": "Bizerte",
+     "destination": "Menzel Bourguiba",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Bizerte",
+     "destination": "Menzel Bourguiba",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t10",
+    "texte": "Peux-tu m'indiquer la route entre Hammamet et Zaghouan ?",
+    "attendu": {
+     "depart": "Hammamet",
+     "destination": "Zaghouan",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Hammamet",
+     "destination": "Zaghouan",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t11",
+    "texte": "Je me trouve à Tozeur et j'aimerais visiter Nefta.",
+    "attendu": {
+     "depart": "Tozeur",
+     "destination": "Nefta",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Tozeur",
+     "destination": "Nefta",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t12",
+    "texte": "Calcule un itinéraire de l'aéroport de Monastir jusqu'à Sousse.",
+    "attendu": {
+     "depart": "aéroport de Monastir",
+     "destination": "Sousse",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "aéroport de Monastir",
+     "destination": "Sousse",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t13",
+    "texte": "Comment on fait pour aller de Sfax à Kairouan en voiture ?",
+    "attendu": {
+     "depart": "Sfax",
+     "destination": "Kairouan",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Sfax",
+     "destination": "Kairouan",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t14",
+    "texte": "Guide-moi du Bardo jusqu'à La Goulette.",
+    "attendu": {
+     "depart": "Le Bardo",
+     "destination": "La Goulette",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Bardo",
+     "destination": "La Goulette",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t15",
+    "texte": "J'aimerais arriver à Kairouan en partant de Msaken, le plus vite possible.",
+    "attendu": {
+     "depart": "Msaken",
+     "destination": "Kairouan",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Msaken",
+     "destination": "Kairouan",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t16",
+    "texte": "Amène-moi à Nabeul depuis Kélibia par la route la plus courte.",
+    "attendu": {
+     "depart": "Kélibia",
+     "destination": "Nabeul",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Kélibia",
+     "destination": "Nabeul",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t17",
+    "texte": "Je veux rejoindre Tataouine à partir de Zarzis.",
+    "attendu": {
+     "depart": "Zarzis",
+     "destination": "Tataouine",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Zarzis",
+     "destination": "Tataouine",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t18",
+    "texte": "Pour aller au Kef depuis Tunis, quel est le trajet le plus rapide ?",
+    "attendu": {
+     "depart": "Tunis",
+     "destination": "Le Kef",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Tunis",
+     "destination": "Kef",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t19",
+    "texte": "Destination Sfax, je pars de Gafsa, et je veux économiser des kilomètres.",
+    "attendu": {
+     "depart": "Gafsa",
+     "destination": "Sfax",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Gafsa",
+     "destination": "Sfax",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t20",
+    "texte": "Conduis-moi à la gare de Monastir.",
+    "attendu": {
+     "depart": null,
+     "destination": "gare de Monastir",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": "gare de Monastir",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t21",
+    "texte": "Je dois être à l'aéroport d'Enfidha au plus vite.",
+    "attendu": {
+     "depart": null,
+     "destination": "aéroport d'Enfidha",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Enfidha",
+     "destination": "aéroport d'Enfidha",
+     "preference": "rapide"
+    },
+    "correct": false
+   },
+   {
+    "id": "t22",
+    "texte": "Quel est le chemin le plus court pour aller à Hammamet ?",
+    "attendu": {
+     "depart": null,
+     "destination": "Hammamet",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": "Hammamet",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t23",
+    "texte": "Depuis ma position actuelle, je veux aller à Mahdia.",
+    "attendu": {
+     "depart": null,
+     "destination": "Mahdia",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": "Mahdia",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t24",
+    "texte": "Je suis actuellement à Hammam-Lif.",
+    "attendu": {
+     "depart": "Hammam-Lif",
+     "destination": null,
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "correct": false
+   },
+   {
+    "id": "t25",
+    "texte": "Je pars de Béja par le chemin le plus court.",
+    "attendu": {
+     "depart": "Béja",
+     "destination": null,
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Béja",
+     "destination": null,
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t26",
+    "texte": "Mon point de départ est la gare de Sfax.",
+    "attendu": {
+     "depart": "gare de Sfax",
+     "destination": null,
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "gare de Sfax",
+     "destination": null,
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t27",
+    "texte": "Salut, euh, je suis à Sousse là et faudrait que j'aille à Tunis vite fait.",
+    "attendu": {
+     "depart": "Sousse",
+     "destination": "Tunis",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Sousse",
+     "destination": "Tunis",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t28",
+    "texte": "Alors voilà, je voudrais, enfin, aller à Monastir, et je pars de Sahloul.",
+    "attendu": {
+     "depart": "Sahloul",
+     "destination": "Monastir",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Sahloul",
+     "destination": "Monastir",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t29",
+    "texte": "Dis, tu peux me trouver la route la plus courte, euh, de Gabès à Matmata ?",
+    "attendu": {
+     "depart": "Gabès",
+     "destination": "Matmata",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Gabès",
+     "destination": "Matmata",
+     "preference": "court"
+    },
+    "correct": true
+   },
+   {
+    "id": "t30",
+    "texte": "Bon, on est à Douz, on veut aller à Kébili, et on n'a pas beaucoup de temps.",
+    "attendu": {
+     "depart": "Douz",
+     "destination": "Kébili",
+     "preference": "rapide"
+    },
+    "obtenu": {
+     "depart": "Douz",
+     "destination": "Kébili",
+     "preference": "rapide"
+    },
+    "correct": true
+   },
+   {
+    "id": "t31",
+    "texte": "Je veux aller à Bizerte depuis Tunis, euh non, depuis l'Ariana.",
+    "attendu": {
+     "depart": "l'Ariana",
+     "destination": "Bizerte",
+     "preference": null
+    },
+    "obtenu": {
+     "depart": "Ariana",
+     "destination": "Bizerte",
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t32",
+    "texte": "De Sousse à Kairouan par le plus rapide, non finalement par le plus court.",
+    "attendu": {
+     "depart": "Sousse",
+     "destination": "Kairouan",
+     "preference": "court"
+    },
+    "obtenu": {
+     "depart": "Sousse",
+     "destination": "Kairouan",
+     "preference": "rapide"
+    },
+    "correct": false
+   },
+   {
+    "id": "t33",
+    "texte": "Quelle heure est-il ?",
+    "attendu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t34",
+    "texte": "Mets de la musique s'il te plaît.",
+    "attendu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t35",
+    "texte": "J'ai passé de bonnes vacances à Djerba.",
+    "attendu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "correct": true
+   },
+   {
+    "id": "t36",
+    "texte": "Combien font douze fois huit ?",
+    "attendu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "obtenu": {
+     "depart": null,
+     "destination": null,
+     "preference": null
+    },
+    "correct": true
+   }
+  ]
+ },
+ "itineraires": {
+  "trajets_calcules": "25/25 (100.0 %)",
+  "preferences_respectees": "25/25 (100.0 %)",
+  "trajets_ou_les_deux_different": "19/25 (76.0 %)",
+  "details": [
+   {
+    "id": "t01",
+    "trajet": "Hammam Sousse → Monastir",
+    "adresses": [
+     "Délégation Hammam Sousse, Gouvernorat Sousse, Tunisie",
+     "Monastir, El Medina, Délégation Monastir, Gouvernorat Monastir, 5000, Tunisie"
+    ],
+    "rapide_km": 31.51,
+    "rapide_min": 37.3,
+    "court_km": 29.71,
+    "court_min": 40.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t02",
+    "trajet": "Tunis → Zaghouan",
+    "adresses": [
+     "Tunis, Gouvernorat Tunis, Tunisie",
+     "Zaghouan, Zaghouan Ville, Délégation Zaghouan, Gouvernorat Zaghouan, 1100, Tunisie"
+    ],
+    "rapide_km": 54.38,
+    "rapide_min": 52.1,
+    "court_km": 50.27,
+    "court_min": 61.0,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t03",
+    "trajet": "Gabès → Médenine",
+    "adresses": [
+     "Gabès, Secteur 4, Délégation Gabès Ville, Gouvernorat Gabès, 6001, Tunisie",
+     "Médenine, Medenine Sud, Délégation Medenine Sud, Gouvernorat Médenine, 4100, Tunisie"
+    ],
+    "rapide_km": 82.0,
+    "rapide_min": 70.3,
+    "court_km": 74.93,
+    "court_min": 72.6,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t04",
+    "trajet": "Mahdia → El Jem",
+    "adresses": [
+     "Mahdia, Délégation Mahdia, Gouvernorat Mahdia, 5129, Tunisie",
+     "El Jem, Ezzaouia, Délégation El Jem, Gouvernorat Mahdia, 5160, Tunisie"
+    ],
+    "rapide_km": 42.74,
+    "rapide_min": 49.1,
+    "court_km": 41.37,
+    "court_min": 74.3,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t05",
+    "trajet": "Sidi Bou Saïd → gare de Tunis",
+    "adresses": [
+     "Sidi Bou Said, Carthage, Tunis, Gouvernorat Tunis, 2026, Tunisie",
+     "Gare de Tunis, Avenue de la Gare, Bab El Bhar, Délégation Bab Bhar, Tunis, Gouvernorat Tunis, 1151, Tunisie"
+    ],
+    "rapide_km": 21.03,
+    "rapide_min": 20.2,
+    "court_km": 20.08,
+    "court_min": 22.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t06",
+    "trajet": "Port El Kantaoui → médina de Sousse",
+    "adresses": [
+     "Port El-Kantaoui, El Kantaoui, Délégation Hammam Sousse, Gouvernorat Sousse, 4089, Tunisie",
+     "Medina, El Medina, Sousse, Délégation Sousse Medina, Gouvernorat Sousse, Tunisie"
+    ],
+    "rapide_km": 11.21,
+    "rapide_min": 17.6,
+    "court_km": 10.88,
+    "court_min": 18.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t07",
+    "trajet": "Jendouba → Tabarka",
+    "adresses": [
+     "Jendouba, Jendouba Sud, Délégation Jendouba Sud, Gouvernorat Jendouba, 8100, Tunisie",
+     "Tabarka, Délégation Tabarka, Gouvernorat Jendouba, 8110, Tunisie"
+    ],
+    "rapide_km": 72.02,
+    "rapide_min": 66.9,
+    "court_km": 70.35,
+    "court_min": 74.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t08",
+    "trajet": "Kasserine → Sbeïtla",
+    "adresses": [
+     "Kasserine, El Bassatine, Délégation Kasserine Nord, Gouvernorat Kasserine, 1200, Tunisie",
+     "Sbeïtla, Avenue du 2 Mars 1934, Sbeïtla, Délégation Sbeitla, Gouvernorat Kasserine, 1250, Tunisie"
+    ],
+    "rapide_km": 34.75,
+    "rapide_min": 44.2,
+    "court_km": 33.91,
+    "court_min": 73.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t09",
+    "trajet": "Bizerte → Menzel Bourguiba",
+    "adresses": [
+     "Bizerte, Boubaker Bakir, Délégation Bizerte Nord, Gouvernorat Bizerte, 7000, Tunisie",
+     "Menzel Bourguiba, El Mdina, Délégation Menzel Bourguiba, Gouvernorat Bizerte, 7050, Tunisie"
+    ],
+    "rapide_km": 23.55,
+    "rapide_min": 23.3,
+    "court_km": 23.51,
+    "court_min": 24.3,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t10",
+    "trajet": "Hammamet → Zaghouan",
+    "adresses": [
+     "Hammamet, Manaret El Hammamet, Délégation Hammamet, Gouvernorat Nabeul, Tunisie",
+     "Zaghouan, Zaghouan Ville, Délégation Zaghouan, Gouvernorat Zaghouan, 1100, Tunisie"
+    ],
+    "rapide_km": 43.55,
+    "rapide_min": 47.7,
+    "court_km": 42.97,
+    "court_min": 63.2,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t11",
+    "trajet": "Tozeur → Nefta",
+    "adresses": [
+     "Tozeur, El Keitna, Délégation Tozeur, Gouvernorat Tozeur, 2210, Tunisie",
+     "Nefta, Es-Seni, Délégation Nefta, Gouvernorat Tozeur, 2240, Tunisie"
+    ],
+    "rapide_km": 24.5,
+    "rapide_min": 22.6,
+    "court_km": 24.5,
+    "court_min": 22.6,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t12",
+    "trajet": "aéroport de Monastir → Sousse",
+    "adresses": [
+     "Aéroport international de Monastir Habib-Bourguiba, RR 92 طج, Skanes, Délégation Monastir, Gouvernorat Monastir, 5060, Tunisie",
+     "Sousse, Délégation Sousse Medina, Gouvernorat Sousse, Tunisie"
+    ],
+    "rapide_km": 15.06,
+    "rapide_min": 16.2,
+    "court_km": 14.54,
+    "court_min": 21.1,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t13",
+    "trajet": "Sfax → Kairouan",
+    "adresses": [
+     "Sfax, La Médina, Délégation Sfax Ville, Gouvernorat Sfax, 3000, Tunisie",
+     "Kairouan, Keblia Sud, Délégation Kairouan Sud, Gouvernorat Kairouan, 3172, Tunisie"
+    ],
+    "rapide_km": 136.23,
+    "rapide_min": 132.3,
+    "court_km": 127.66,
+    "court_min": 149.6,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t14",
+    "trajet": "Le Bardo → La Goulette",
+    "adresses": [
+     "Le Bardo, Tunis, Gouvernorat Tunis, 2000, Tunisie",
+     "La Goulette, Tunis, Gouvernorat Tunis, 2060, Tunisie"
+    ],
+    "rapide_km": 17.38,
+    "rapide_min": 17.8,
+    "court_km": 16.86,
+    "court_min": 23.0,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t15",
+    "trajet": "Msaken → Kairouan",
+    "adresses": [
+     "M'saken, Ettouara Sud, Délégation Msaken, Gouvernorat Sousse, 4070, Tunisie",
+     "Kairouan, Keblia Sud, Délégation Kairouan Sud, Gouvernorat Kairouan, 3172, Tunisie"
+    ],
+    "rapide_km": 46.58,
+    "rapide_min": 40.6,
+    "court_km": 46.32,
+    "court_min": 42.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t16",
+    "trajet": "Kélibia → Nabeul",
+    "adresses": [
+     "Kelibia, Kelibia Ouest, Délégation Kélibia, Gouvernorat Nabeul, 8090, Tunisie",
+     "Nabeul, Al Hadaek, Délégation Nabeul, Gouvernorat Nabeul, 8000, Tunisie"
+    ],
+    "rapide_km": 58.51,
+    "rapide_min": 47.0,
+    "court_km": 58.14,
+    "court_min": 48.5,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t17",
+    "trajet": "Zarzis → Tataouine",
+    "adresses": [
+     "Zarzis, Délégation Zarzis, Gouvernorat Médenine, Tunisie",
+     "Tataouine, Tataouine Ville, Délégation Tataouine Sud, Gouvernorat Tataouine, 3200, Tunisie"
+    ],
+    "rapide_km": 97.9,
+    "rapide_min": 108.4,
+    "court_km": 97.9,
+    "court_min": 108.4,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t18",
+    "trajet": "Tunis → Le Kef",
+    "adresses": [
+     "Tunis, Gouvernorat Tunis, Tunisie",
+     "Gouvernorat Le Kef, Tunisie"
+    ],
+    "rapide_km": 191.81,
+    "rapide_min": 173.9,
+    "court_km": 178.2,
+    "court_min": 213.0,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t19",
+    "trajet": "Gafsa → Sfax",
+    "adresses": [
+     "Gafsa, Oued Ailou, Délégation Gafsa Sud, Gouvernorat Gafsa, 2100, Tunisie",
+     "Sfax, La Médina, Délégation Sfax Ville, Gouvernorat Sfax, 3000, Tunisie"
+    ],
+    "rapide_km": 204.36,
+    "rapide_min": 194.3,
+    "court_km": 193.43,
+    "court_min": 237.2,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t27",
+    "trajet": "Sousse → Tunis",
+    "adresses": [
+     "Sousse, Délégation Sousse Medina, Gouvernorat Sousse, Tunisie",
+     "Tunis, Gouvernorat Tunis, Tunisie"
+    ],
+    "rapide_km": 145.9,
+    "rapide_min": 109.9,
+    "court_km": 135.54,
+    "court_min": 191.2,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t28",
+    "trajet": "Sahloul → Monastir",
+    "adresses": [
+     "Sahloul, Délégation Hammam Sousse, Gouvernorat Sousse, 4011, Tunisie",
+     "Monastir, El Medina, Délégation Monastir, Gouvernorat Monastir, 5000, Tunisie"
+    ],
+    "rapide_km": 30.51,
+    "rapide_min": 33.4,
+    "court_km": 28.62,
+    "court_min": 38.1,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t29",
+    "trajet": "Gabès → Matmata",
+    "adresses": [
+     "Gabès, Secteur 4, Délégation Gabès Ville, Gouvernorat Gabès, 6001, Tunisie",
+     "Matmata el Qadima, Matmata, Délégation Matmata, Gouvernorat Gabès, 6070, Tunisie"
+    ],
+    "rapide_km": 42.63,
+    "rapide_min": 45.7,
+    "court_km": 42.56,
+    "court_min": 45.8,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t30",
+    "trajet": "Douz → Kébili",
+    "adresses": [
+     "Douz, Elabadla, Délégation Douz Nord, Gouvernorat Kébili, 4216, Tunisie",
+     "Kebili, Janoura, Délégation Kébili Nord, Gouvernorat Kébili, 4200, Tunisie"
+    ],
+    "rapide_km": 29.33,
+    "rapide_min": 32.4,
+    "court_km": 29.32,
+    "court_min": 32.9,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t31",
+    "trajet": "l'Ariana → Bizerte",
+    "adresses": [
+     "Ariana, Ariana El Jadida, Délégation Ariana Ville, Gouvernorat Ariana, 2080, Tunisie",
+     "Bizerte, Boubaker Bakir, Délégation Bizerte Nord, Gouvernorat Bizerte, 7000, Tunisie"
+    ],
+    "rapide_km": 62.4,
+    "rapide_min": 44.9,
+    "court_km": 58.5,
+    "court_min": 55.7,
+    "osrm_local": true,
+    "conforme": true
+   },
+   {
+    "id": "t32",
+    "trajet": "Sousse → Kairouan",
+    "adresses": [
+     "Sousse, Délégation Sousse Medina, Gouvernorat Sousse, Tunisie",
+     "Kairouan, Keblia Sud, Délégation Kairouan Sud, Gouvernorat Kairouan, 3172, Tunisie"
+    ],
+    "rapide_km": 56.27,
+    "rapide_min": 43.2,
+    "court_km": 56.27,
+    "court_min": 43.5,
+    "osrm_local": true,
+    "conforme": true
+   }
+  ]
+ },
+ "temps": {
+  "transcription": {
+   "mesures": 36,
+   "mediane_s": 3.48,
+   "max_s": 7.84
+  },
+  "comprehension": {
+   "mesures": 36,
+   "mediane_s": 0.52,
+   "max_s": 0.59
+  },
+  "geocodage": {
+   "mesures": 25,
+   "mediane_s": 3.45,
+   "max_s": 6.17
+  },
+  "itineraire": {
+   "mesures": 25,
+   "mediane_s": 0.05,
+   "max_s": 0.25
+  },
+  "synthese": {
+   "mesures": 25,
+   "mediane_s": 0.43,
+   "max_s": 1.33
+  },
+  "total": {
+   "mesures": 25,
+   "mediane_s": 7.8,
+   "max_s": 16.04
+  }
+ },
+ "temps_par_phrase": {
+  "t01": {
+   "comprehension": 0.556,
+   "transcription": 7.836,
+   "geocodage": 6.169,
+   "itineraire": 0.143,
+   "synthese": 1.333
+  },
+  "t02": {
+   "comprehension": 0.508,
+   "transcription": 3.564,
+   "geocodage": 3.467,
+   "itineraire": 0.089,
+   "synthese": 0.64
+  },
+  "t03": {
+   "comprehension": 0.529,
+   "transcription": 3.373,
+   "geocodage": 3.255,
+   "itineraire": 0.144,
+   "synthese": 0.347
+  },
+  "t04": {
+   "comprehension": 0.506,
+   "transcription": 4.649,
+   "geocodage": 3.567,
+   "itineraire": 0.136,
+   "synthese": 0.361
+  },
+  "t05": {
+   "comprehension": 0.588,
+   "transcription": 4.075,
+   "geocodage": 3.74,
+   "itineraire": 0.053,
+   "synthese": 0.443
+  },
+  "t06": {
+   "comprehension": 0.568,
+   "transcription": 5.081,
+   "geocodage": 3.594,
+   "itineraire": 0.024,
+   "synthese": 0.606
+  },
+  "t07": {
+   "comprehension": 0.552,
+   "transcription": 3.472,
+   "geocodage": 3.356,
+   "itineraire": 0.047,
+   "synthese": 0.373
+  },
+  "t08": {
+   "comprehension": 0.522,
+   "transcription": 4.218,
+   "geocodage": 3.76,
+   "itineraire": 0.045,
+   "synthese": 0.382
+  },
+  "t09": {
+   "comprehension": 0.565,
+   "transcription": 3.185,
+   "geocodage": 3.662,
+   "itineraire": 0.035,
+   "synthese": 0.324
+  },
+  "t10": {
+   "comprehension": 0.569,
+   "transcription": 3.66,
+   "geocodage": 1.822,
+   "itineraire": 0.039,
+   "synthese": 0.252
+  },
+  "t11": {
+   "comprehension": 0.543,
+   "transcription": 3.846,
+   "geocodage": 3.565,
+   "itineraire": 0.038,
+   "synthese": 0.116
+  },
+  "t12": {
+   "comprehension": 0.567,
+   "transcription": 3.863,
+   "geocodage": 3.728,
+   "itineraire": 0.065,
+   "synthese": 0.372
+  },
+  "t13": {
+   "comprehension": 0.505,
+   "transcription": 3.734,
+   "geocodage": 3.594,
+   "itineraire": 0.246,
+   "synthese": 0.534
+  },
+  "t14": {
+   "comprehension": 0.511,
+   "transcription": 3.697,
+   "geocodage": 3.404,
+   "itineraire": 0.031,
+   "synthese": 0.43
+  },
+  "t15": {
+   "comprehension": 0.533,
+   "transcription": 3.893,
+   "geocodage": 1.877,
+   "itineraire": 0.033,
+   "synthese": 0.633
+  },
+  "t16": {
+   "comprehension": 0.557,
+   "transcription": 3.541,
+   "geocodage": 3.666,
+   "itineraire": 0.057,
+   "synthese": 0.734
+  },
+  "t17": {
+   "comprehension": 0.535,
+   "transcription": 3.054,
+   "geocodage": 3.606,
+   "itineraire": 0.095,
+   "synthese": 0.283
+  },
+  "t18": {
+   "comprehension": 0.51,
+   "transcription": 3.199,
+   "geocodage": 1.824,
+   "itineraire": 0.113,
+   "synthese": 0.778
+  },
+  "t19": {
+   "comprehension": 0.51,
+   "transcription": 3.333,
+   "geocodage": 1.667,
+   "itineraire": 0.104,
+   "synthese": 0.717
+  },
+  "t20": {
+   "comprehension": 0.533,
+   "transcription": 3.137
+  },
+  "t21": {
+   "comprehension": 0.571,
+   "transcription": 3.509
+  },
+  "t22": {
+   "comprehension": 0.482,
+   "transcription": 2.925
+  },
+  "t23": {
+   "comprehension": 0.468,
+   "transcription": 3.186
+  },
+  "t24": {
+   "comprehension": 0.421,
+   "transcription": 2.91
+  },
+  "t25": {
+   "comprehension": 0.476,
+   "transcription": 3.053
+  },
+  "t26": {
+   "comprehension": 0.521,
+   "transcription": 3.113
+  },
+  "t27": {
+   "comprehension": 0.521,
+   "transcription": 3.662,
+   "geocodage": 0.001,
+   "itineraire": 0.046,
+   "synthese": 0.587
+  },
+  "t28": {
+   "comprehension": 0.546,
+   "transcription": 3.563,
+   "geocodage": 1.803,
+   "itineraire": 0.042,
+   "synthese": 0.961
+  },
+  "t29": {
+   "comprehension": 0.513,
+   "transcription": 3.482,
+   "geocodage": 1.833,
+   "itineraire": 0.039,
+   "synthese": 0.275
+  },
+  "t30": {
+   "comprehension": 0.537,
+   "transcription": 3.687,
+   "geocodage": 3.447,
+   "itineraire": 0.04,
+   "synthese": 0.207
+  },
+  "t31": {
+   "comprehension": 0.521,
+   "transcription": 3.419,
+   "geocodage": 1.836,
+   "itineraire": 0.04,
+   "synthese": 0.333
+  },
+  "t32": {
+   "comprehension": 0.53,
+   "transcription": 3.345,
+   "geocodage": 0.001,
+   "itineraire": 0.033,
+   "synthese": 0.916
+  },
+  "t33": {
+   "comprehension": 0.442,
+   "transcription": 2.694
+  },
+  "t34": {
+   "comprehension": 0.424,
+   "transcription": 2.933
+  },
+  "t35": {
+   "comprehension": 0.442,
+   "transcription": 3.378
+  },
+  "t36": {
+   "comprehension": 0.438,
+   "transcription": 2.736
+  }
+ }
+}

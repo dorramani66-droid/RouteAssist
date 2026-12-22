@@ -97,6 +97,10 @@ def lire(texte: str) -> bytes:
     return synthese.synthetiser(texte)
 
 
+def km(trajet) -> str:
+    return f"{trajet.distance / 1000:.1f} km".replace(".", ",")
+
+
 def afficher_trajet():
     depart = choisir_lieu("Départ", etat.lieux["departs"], "choix_depart")
     arrivee = choisir_lieu("Destination", etat.lieux["arrivees"], "choix_arrivee")
@@ -116,11 +120,11 @@ def afficher_trajet():
     if len(trajets) > 1:
         choisi = st.radio(
             "Itinéraire", range(len(trajets)), key="choix_trajet", horizontal=True,
-            format_func=lambda i: f"{i + 1} : {trajets[i].distance / 1000:.1f} km, "
+            format_func=lambda i: f"{i + 1} : {km(trajets[i])}, "
                                   f"{instructions.duree_lisible(trajets[i].duree)}")
     trajet = trajets[choisi]
     a, b, c = st.columns(3)
-    a.metric("Distance", f"{trajet.distance / 1000:.1f} km".replace(".", ","))
+    a.metric("Distance", km(trajet))
     b.metric("Durée estimée", instructions.duree_lisible(trajet.duree))
     c.metric("Préférence", PREFERENCES[resultat.preference])
     st.caption("Durée calculée sans le trafic en temps réel.")
@@ -164,7 +168,7 @@ def main():
     if envoyer and ecrit.strip():
         traiter_phrase(ecrit)
     if etat.phrase:
-        st.markdown("**Demande comprise :**")
+        st.markdown("**Demande entendue :**")
         st.text(etat.phrase)
 
     st.subheader("Trajet")
