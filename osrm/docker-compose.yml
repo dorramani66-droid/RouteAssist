@@ -1,0 +1,14 @@
+name: routeassist
+x-osrm: &osrm
+  image: ghcr.io/project-osrm/osrm-backend:v5.27.1
+  command: osrm-routed --algorithm mld /data/tunisia.osrm
+  restart: unless-stopped
+services:
+  rapide:
+    <<: *osrm
+    ports: ["127.0.0.1:5001:5000"]
+    volumes: ["./data/rapide:/data:ro"]
+  court:
+    <<: *osrm
+    ports: ["127.0.0.1:5002:5000"]
+    volumes: ["./data/court:/data:ro"]
