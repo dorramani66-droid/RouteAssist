@@ -21,6 +21,7 @@ def lever(e):
 def app(monkeypatch):
     monkeypatch.setattr(pipeline, "prechauffer", lambda: None)
     monkeypatch.setattr(comprehension, "comprendre", lambda t: Demande("Sahloul", "Tunis", "court"))
+    monkeypatch.setattr(comprehension, "comprendre_suite", lambda t, c: comprehension.comprendre(t))
     monkeypatch.setattr(geocodage, "chercher", lambda n: [
         Lieu(n, f"{n} {i}", 35 + len(n) / 10 + i, 10) for i in range(2 if n == "Sahloul" else 1)])
 
@@ -104,3 +105,63 @@ def test_voix_indisponible(app, monkeypatch):
     monkeypatch.setattr(synthese, "synthetiser", lever(SyntheseIndisponible()))
     bouton(app, "Écouter les instructions").click().run()
     assert "lecture vocale" in erreurs(app) and app.metric
+
+
+def test_suite_preference_seule_garde_lieux_et_homonyme(app, monkeypatch):
+    ecrire(app)
+    app.selectbox(key="choix_depart").set_value(1).run()
+    recus = []
+    monkeypatch.setattr(comprehension, "comprendre_suite",
+                        lambda t, c: recus.append(c) or Demande(preference="rapide"))
+    ecrire(app, "par le plus rapide")
+    assert not erreurs(app)
+    assert recus == [Demande("Sahloul", "Tunis", "court")]
+    assert app.text_input(key="depart").value == "Sahloul"
+    assert app.text_input(key="destination").value == "Tunis"
+    assert app.metric[2].value == "Plus rapide"
+    assert app.selectbox(key="choix_depart").value == 1
+    assert any("Plus court → Plus rapide" in i.value for i in app.info)
+
+
+def test_suite_nouveau_depart_oublie_lancien_homonyme(app, monkeypatch):
+    ecrire(app)
+    app.selectbox(key="choix_depart").set_value(1).run()
+    monkeypatch.setattr(comprehension, "comprendre_suite", lambda t, c: Demande("Msaken"))
+    ecrire(app, "je pars de Msaken")
+    assert app.text_input(key="depart").value == "Msaken" and not app.selectbox
+    assert any("Sahloul → Msaken" in i.value for i in app.info)
+
+
+def test_suite_hors_sujet_ne_change_rien(app, monkeypatch):
+    ecrire(app)
+    monkeypatch.setattr(comprehension, "comprendre_suite", lambda t, c: Demande())
+    ecrire(app, "merci")
+    assert "pas compris" in erreurs(app)
+    assert app.text_input(key="destination").value == "Tunis" and app.metric
+
+
+def test_trajets_identiques_signales(app):
+    ecrire(app)
+    assert any("aussi le plus court" in m.value for m in app.markdown)
+    assert app.radio(key="choix_trajet").options[0].startswith("Plus rapide et plus court")
+
+
+def test_ecart_et_choix_entre_rapide_et_court(app, monkeypatch):
+    def calculer(a, b, p):
+        distance, duree = (10000, 1800) if p == "court" else (12500, 900)
+        return Resultat([Itineraire(distance, duree, [(a.lat, a.lon), (distance, 0)],
+                                    [Etape("arrive", "", "", 0)])], p)
+    monkeypatch.setattr(itineraire, "calculer", calculer)
+    ecrire(app)
+    assert not erreurs(app)
+    assert any("2,5 km de moins, mais prend 15 minutes de plus" in m.value for m in app.markdown)
+    assert [o.split(" :")[0] for o in app.radio(key="choix_trajet").options] == \
+        ["Plus court", "Plus rapide"]  # la préférence demandée d'abord
+    assert app.metric[0].value == "10,0 km"
+    app.radio(key="choix_trajet").set_value(1).run()
+    assert app.metric[0].value == "12,5 km"
+    # Une suite revient au trajet recommandé et l'impose aussi au navigateur.
+    monkeypatch.setattr(comprehension, "comprendre_suite", lambda t, c: Demande(preference="rapide"))
+    ecrire(app, "par le plus rapide")
+    assert app.radio(key="choix_trajet").value == 0
+    assert app.radio(key="choix_trajet").proto.set_value

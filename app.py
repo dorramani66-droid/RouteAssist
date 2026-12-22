@@ -8,7 +8,7 @@ from streamlit_geolocation import streamlit_geolocation
 
 from routeassist import (carte, comprehension, geocodage, instructions, itineraire, lexique,
                          pipeline, synthese, transcription)
-from routeassist.comprehension import COURT, RAPIDE
+from routeassist.comprehension import COURT, RAPIDE, Demande
 from routeassist.erreurs import ErreurRouteAssist
 from routeassist.geocodage import Lieu
 
@@ -35,10 +35,14 @@ def tenter(action, *args):
 
 
 def traiter_phrase(texte: str, vocal: bool = False):
-    """Comprend la phrase, remplit le formulaire et lance la recherche si possible."""
+    """Comprend la phrase, remplit le formulaire et lance la recherche si possible.
+    Si un trajet est déjà complet, la phrase peut n'en modifier qu'une partie."""
     etat.phrase = texte
+    en_cours = Demande(etat.depart, etat.destination, etat.preference)
+    suite = bool(etat.depart.strip() and etat.destination.strip())
     with st.spinner("Analyse de la demande…"):
-        nouvelle = tenter(comprehension.comprendre, texte)
+        nouvelle = (tenter(comprehension.comprendre_suite, texte, en_cours) if suite
+                    else tenter(comprehension.comprendre, texte))
     if nouvelle is None:
         return
     if vocal:  # Whisper déforme parfois les noms de lieux
@@ -53,7 +57,9 @@ def traiter_phrase(texte: str, vocal: bool = False):
         return
     etat.depart, etat.destination = demande.depart or "", demande.destination or ""
     etat.preference = demande.preference
-    if not nouvelle.preference:
+    if suite:
+        annoncer_changements(en_cours, demande)
+    elif not nouvelle.preference:
         st.info(f"Aucune préférence exprimée : « {PREFERENCES[demande.preference]} » est utilisé.")
     if not etat.depart:
         st.warning("Il manque le départ. Indiquez-le ci-dessous ou utilisez votre position.")
@@ -63,6 +69,15 @@ def traiter_phrase(texte: str, vocal: bool = False):
         localiser()
 
 
+def annoncer_changements(avant: Demande, apres: Demande):
+    lignes = [f"{titre} : {a} → {b}" for titre, a, b in (
+        ("Départ", avant.depart, apres.depart),
+        ("Destination", avant.destination, apres.destination),
+        ("Préférence", PREFERENCES[avant.preference], PREFERENCES[apres.preference])) if a != b]
+    st.info("Trajet modifié. " + " ; ".join(lignes) if lignes
+            else "Le trajet affiché correspond déjà à cette demande.")
+
+
 def candidats(nom: str) -> list[Lieu]:
     if nom == MA_POSITION and etat.position:
         return [etat.position]
@@ -70,7 +85,7 @@ def candidats(nom: str) -> list[Lieu]:
 
 
 def localiser():
-    etat.lieux = None
+    anciens, etat.lieux = etat.lieux or {}, None
     if not etat.depart.strip() or not etat.destination.strip():
         st.warning("Indiquez un départ et une destination.")
         return
@@ -79,8 +94,11 @@ def localiser():
         arrivees = tenter(candidats, etat.destination) if departs else None
     if departs and arrivees:
         etat.lieux = {"departs": departs, "arrivees": arrivees, "nom": etat.destination}
-        for cle in ("choix_depart", "choix_arrivee", "choix_trajet"):
-            etat.pop(cle, None)
+        # Le choix fait entre homonymes reste valable pour un lieu qui n'a pas changé.
+        for cle, liste in (("choix_depart", "departs"), ("choix_arrivee", "arrivees")):
+            if anciens.get(liste) != etat.lieux[liste]:
+                etat[cle] = 0  # effacer la clé laisserait l'ancien choix affiché dans le navigateur
+        etat.choix_trajet = 0
 
 
 def choisir_lieu(titre: str, lieux: list[Lieu], cle: str) -> Lieu:
@@ -101,36 +119,48 @@ def km(trajet) -> str:
     return f"{trajet.distance / 1000:.1f} km".replace(".", ",")
 
 
+def nom_trajet(resultat, i: int) -> str:
+    if i == resultat.rapide:
+        return "Plus rapide et plus court" if i == resultat.court else "Plus rapide"
+    return "Plus court" if i == resultat.court else f"Itinéraire {i + 1}"
+
+
 def afficher_trajet():
     depart = choisir_lieu("Départ", etat.lieux["departs"], "choix_depart")
     arrivee = choisir_lieu("Destination", etat.lieux["arrivees"], "choix_arrivee")
     cle = (depart, arrivee, etat.preference)
     if etat.calcul is None or etat.calcul[0] != cle:
         with st.spinner("Calcul de l'itinéraire…"):
-            resultat = tenter(itineraire.calculer, *cle)
-        etat.pop("choix_trajet", None)
+            resultat = tenter(itineraire.comparer, *cle)
+        etat.choix_trajet = 0
         etat.calcul = (cle, resultat) if resultat else None
     if etat.calcul is None:
         return
     resultat = etat.calcul[1]
     if resultat.avertissement:
         st.warning(resultat.avertissement)
-    trajets = resultat.itineraires
+    trajets = resultat.trajets
     choisi = 0
     if len(trajets) > 1:
         choisi = st.radio(
             "Itinéraire", range(len(trajets)), key="choix_trajet", horizontal=True,
-            format_func=lambda i: f"{i + 1} : {km(trajets[i])}, "
+            format_func=lambda i: f"{nom_trajet(resultat, i)} : {km(trajets[i])}, "
                                   f"{instructions.duree_lisible(trajets[i].duree)}")
     trajet = trajets[choisi]
-    a, b, c = st.columns(3)
+    a, b, c = st.columns([2, 4, 2])
     a.metric("Distance", km(trajet))
     b.metric("Durée estimée", instructions.duree_lisible(trajet.duree))
     c.metric("Préférence", PREFERENCES[resultat.preference])
     st.caption("Durée calculée sans le trafic en temps réel.")
 
-    st_folium(carte.creer_carte(depart, arrivee, trajets, choisi), height=450,
-              use_container_width=True, returned_objects=[], key="carte")
+    ecart = instructions.texte_ecart(resultat)
+    if ecart:
+        st.markdown(f"**{ecart}**")
+    st_folium(carte.creer_carte(depart, arrivee, trajets, choisi, resultat.rapide, resultat.court),
+              height=450, use_container_width=True, returned_objects=[], key="carte")
+    if ecart and resultat.rapide != resultat.court:
+        st.caption("Trait bleu : plus rapide. Pointillé orange : plus court."
+                   + (" Gris : autres itinéraires." if len(trajets) > 2 else ""))
 
     if st.button("Écouter les instructions", icon=":material/volume_up:"):
         with st.spinner("Préparation de la voix…"):
@@ -151,6 +181,9 @@ def main():
     st.title("RouteAssist")
     st.write("Dites où vous voulez aller, par exemple : « Je veux aller de Sahloul à la gare "
              "de Sousse par le chemin le plus rapide. »")
+
+    st.caption("Ensuite, modifiez le trajet de la même façon : « par le plus court », "
+               "« plutôt à Monastir », « je pars de Msaken ».")
 
     audio = st.audio_input("Demande vocale")
     with st.form("texte", border=False):

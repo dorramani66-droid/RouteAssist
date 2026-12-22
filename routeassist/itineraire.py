@@ -5,7 +5,7 @@ import requests
 
 from . import config
 from .comprehension import COURT, RAPIDE
-from .erreurs import ItineraireImpossible, OsrmIndisponible
+from .erreurs import ErreurRouteAssist, ItineraireImpossible, OsrmIndisponible
 from .geocodage import Lieu
 
 ECART_MAX_ROUTE = 2000  # mètres entre le lieu demandé et la route la plus proche
@@ -33,6 +33,16 @@ class Resultat:
     itineraires: list  # le premier est celui recommandé
     preference: str
     avertissement: str | None = None
+
+
+@dataclass(frozen=True)
+class Comparaison:
+    trajets: list  # celui de la préférence demandée, puis l'autre, puis les variantes
+    rapide: int | None  # positions dans trajets, égales si c'est le même tracé
+    court: int | None  # None si ce calcul a échoué
+    preference: str
+    avertissement: str | None = None
+    garanti: bool = True  # faux si le serveur public, qui n'optimise que la durée, a servi
 
 
 def _lire_route(route: dict) -> Itineraire:
@@ -80,3 +90,33 @@ def calculer(depart: Lieu, arrivee: Lieu, preference: str | None = None) -> Resu
             avertissement += " Le trajet le plus court n'est pas garanti."
     cle = (lambda t: t.distance) if preference == COURT else (lambda t: t.duree)
     return Resultat(sorted(trajets, key=cle), preference, avertissement)
+
+
+def _identiques(a: Itineraire, b: Itineraire) -> bool:
+    """Même route, même si les deux serveurs n'arrondissent pas sa longueur pareil."""
+    return a.trace == b.trace and abs(a.distance - b.distance) <= 5 + a.distance / 1000
+
+
+def comparer(depart: Lieu, arrivee: Lieu, preference: str | None = None) -> Comparaison:
+    """Calcule le trajet le plus rapide et le plus court, pour les montrer ensemble."""
+    demande = calculer(depart, arrivee, preference)
+    try:
+        autre = calculer(depart, arrivee, RAPIDE if demande.preference == COURT else COURT)
+    except ErreurRouteAssist:
+        avis = "L'autre trajet n'a pas pu être calculé : la comparaison est indisponible."
+        court = demande.preference == COURT
+        return Comparaison(demande.itineraires, None if court else 0, 0 if court else None,
+                           demande.preference, " ".join(filter(None, (demande.avertissement, avis))),
+                           garanti=not demande.avertissement)
+    tous = demande.itineraires + autre.itineraires
+    rapide = min(tous, key=lambda t: (t.duree, t.distance))
+    court = min(tous, key=lambda t: (t.distance, t.duree))
+    trajets = []
+    for t in ([court, rapide] if demande.preference == COURT else [rapide, court]) + demande.itineraires:
+        if not any(_identiques(t, x) for x in trajets):
+            trajets.append(t)
+    position = {id(t): next(i for i, x in enumerate(trajets) if _identiques(t, x))
+                for t in (rapide, court)}
+    avis = [r.avertissement for r in (demande, autre) if r.avertissement]
+    return Comparaison(trajets, position[id(rapide)], position[id(court)], demande.preference,
+                       max(avis, key=len, default=None), garanti=not avis)

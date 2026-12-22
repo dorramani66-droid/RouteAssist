@@ -1,7 +1,7 @@
 """Traduction des manœuvres OSRM en phrases françaises."""
 import re
 
-from .itineraire import Etape, Itineraire
+from .itineraire import Comparaison, Etape, Itineraire
 
 _DIRECTIONS = {
     "left": "tournez à gauche", "right": "tournez à droite",
@@ -100,3 +100,22 @@ def texte_a_lire(trajet: Itineraire, destination: str) -> str:
              f"Distance : {distance_lisible(trajet.distance)}. "
              f"Durée estimée : {duree_lisible(trajet.duree)}.")
     return " ".join([intro, *phrases(trajet)])
+
+
+def texte_ecart(c: Comparaison) -> str | None:
+    """Compare en une phrase le plus rapide et le plus court ; None si l'un des deux manque."""
+    if c.rapide is None or c.court is None:
+        return None
+    reserve = "" if c.garanti else " Un trajet plus court peut exister."
+    if c.rapide == c.court:
+        return ("Le serveur public propose le même trajet pour les deux préférences." + reserve
+                if reserve else "Le trajet le plus rapide est aussi le plus court.")
+    rapide, court = c.trajets[c.rapide], c.trajets[c.court]
+    metres, secondes = rapide.distance - court.distance, court.duree - rapide.duree
+    if metres < 100 and secondes < 60:
+        return ("Les deux trajets sont presque identiques : moins de 100 mètres et moins "
+                "d'une minute d'écart." + reserve)
+    km = f"{metres / 1000:.1f} km".replace(".", ",") if metres >= 100 else "moins de 100 mètres"
+    minutes = round(secondes / 60)
+    duree = f"{minutes} minute{'s' if minutes > 1 else ''}" if secondes >= 60 else "moins d'une minute"
+    return f"Le plus court fait {km} de moins, mais prend {duree} de plus." + reserve

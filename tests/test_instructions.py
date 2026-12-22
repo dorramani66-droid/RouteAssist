@@ -47,3 +47,15 @@ def test_carte():
     assert html.count("L.polyline(") == 2 and html.count("L.marker(") == 2
     assert "<b>A</b>" not in html
     assert "L.map(" in creer_carte().get_root().render()
+
+
+def test_carte_rapide_et_court():
+    a, b = Lieu("A", "", 35.8, 10.5), Lieu("B", "", 35.9, 10.6)
+    t = Itineraire(1, 1, [(35.8, 10.5), (35.9, 10.6)], [])
+    html = creer_carte(a, b, [t, t, t], 0, rapide=0, court=1).get_root().render()
+    assert html.count("L.polyline(") == 3
+    # Le plus court est tracé après le plus rapide, en pointillé.
+    assert html.index("#6b7280") < html.index("#1a56db") < html.index("#e8590c")
+    assert html.count('"dashArray": "10 12"') == 1
+    html = creer_carte(a, b, [t], 0, rapide=0, court=0).get_root().render()
+    assert "Plus rapide et plus court" in html and "#e8590c" not in html

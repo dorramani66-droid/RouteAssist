@@ -1,0 +1,1062 @@
+{
+ "date": "22/12/2026 20:18",
+ "phrases": 24,
+ "modeles": {
+  "whisper": "small",
+  "ollama": "qwen3:1.7b"
+ },
+ "materiel": {
+  "systeme": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.2",
+  "processeur": "Intel(R) Core(TM) i5-10500H CPU @ 2.50GHz",
+  "ram_go": "16",
+  "gpu": "Intel(R) UHD Graphics, NVIDIA GeForce GTX 1650"
+ },
+ "texte_exact": {
+  "commandes_correctes": "17/24 (70.8 %)",
+  "par_categorie": {
+   "preference": "3/5 (60.0 %)",
+   "destination": "3/5 (60.0 %)",
+   "depart": "3/5 (60.0 %)",
+   "remplacement": "3/3 (100.0 %)",
+   "deux_changements": "2/2 (100.0 %)",
+   "nouvelle_demande": "1/2 (50.0 %)",
+   "hors_sujet": "2/2 (100.0 %)"
+  },
+  "mediane_s": 0.52,
+  "details": [
+   {
+    "id": "st01",
+    "categorie": "preference",
+    "reference": "Et par la route la plus courte ?",
+    "texte": "Et par la route la plus courte ?",
+    "en_cours": [
+     "Monastir",
+     "Mahdia",
+     "rapide"
+    ],
+    "attendu": [
+     "Monastir",
+     "Mahdia",
+     "court"
+    ],
+    "obtenu": [
+     "Monastir",
+     "Mahdia",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st02",
+    "categorie": "preference",
+    "reference": "Non, le plus vite possible.",
+    "texte": "Non, le plus vite possible.",
+    "en_cours": [
+     "Tunis",
+     "Le Kef",
+     "court"
+    ],
+    "attendu": [
+     "Tunis",
+     "Le Kef",
+     "rapide"
+    ],
+    "obtenu": [
+     "Tunis",
+     "Le Kef",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st03",
+    "categorie": "preference",
+    "reference": "Donne-moi le trajet avec la distance minimale.",
+    "texte": "Donne-moi le trajet avec la distance minimale.",
+    "en_cours": [
+     "Jendouba",
+     "Béja",
+     "rapide"
+    ],
+    "attendu": [
+     "Jendouba",
+     "Béja",
+     "court"
+    ],
+    "obtenu": [
+     "Jendouba",
+     "Béja",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st04",
+    "categorie": "preference",
+    "reference": "Je suis en retard, change d'itinéraire.",
+    "texte": "Je suis en retard, change d'itinéraire.",
+    "en_cours": [
+     "Sousse",
+     "Sfax",
+     "court"
+    ],
+    "attendu": [
+     "Sousse",
+     "Sfax",
+     "rapide"
+    ],
+    "obtenu": null,
+    "correct": false
+   },
+   {
+    "id": "st05",
+    "categorie": "preference",
+    "reference": "Je veux économiser de l'essence, prends le moins long.",
+    "texte": "Je veux économiser de l'essence, prends le moins long.",
+    "en_cours": [
+     "Nabeul",
+     "Kélibia",
+     "rapide"
+    ],
+    "attendu": [
+     "Nabeul",
+     "Kélibia",
+     "court"
+    ],
+    "obtenu": [
+     "Nabeul",
+     "Kélibia",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st06",
+    "categorie": "destination",
+    "reference": "Finalement je vais à El Jem.",
+    "texte": "Finalement je vais à El Jem.",
+    "en_cours": [
+     "Sousse",
+     "Kairouan",
+     "court"
+    ],
+    "attendu": [
+     "Sousse",
+     "El Jem",
+     "court"
+    ],
+    "obtenu": [
+     "El Jem",
+     "Kairouan",
+     "court"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st07",
+    "categorie": "destination",
+    "reference": "Non, conduis-moi vers Bizerte.",
+    "texte": "Non, conduis-moi vers Bizerte.",
+    "en_cours": [
+     "Tunis",
+     "Hammamet",
+     "rapide"
+    ],
+    "attendu": [
+     "Tunis",
+     "Bizerte",
+     "rapide"
+    ],
+    "obtenu": [
+     "Tunis",
+     "Bizerte",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st08",
+    "categorie": "destination",
+    "reference": "Et pour l'aéroport de Monastir ?",
+    "texte": "Et pour l'aéroport de Monastir ?",
+    "en_cours": [
+     "Msaken",
+     "Sousse",
+     "rapide"
+    ],
+    "attendu": [
+     "Msaken",
+     "aéroport de Monastir",
+     "rapide"
+    ],
+    "obtenu": [
+     "Msaken",
+     "Monastir",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st09",
+    "categorie": "destination",
+    "reference": "La destination, c'est Tataouine.",
+    "texte": "La destination, c'est Tataouine.",
+    "en_cours": [
+     "Gabès",
+     "Sfax",
+     "court"
+    ],
+    "attendu": [
+     "Gabès",
+     "Tataouine",
+     "court"
+    ],
+    "obtenu": [
+     "Gabès",
+     "Tataouine",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st10",
+    "categorie": "destination",
+    "reference": "Je me suis trompée, je dois arriver à la médina de Tunis.",
+    "texte": "Je me suis trompée, je dois arriver à la médina de Tunis.",
+    "en_cours": [
+     "La Marsa",
+     "Carthage",
+     "rapide"
+    ],
+    "attendu": [
+     "La Marsa",
+     "médina de Tunis",
+     "rapide"
+    ],
+    "obtenu": [
+     "La Marsa",
+     "la médina de Tunis",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st11",
+    "categorie": "depart",
+    "reference": "Je pars plutôt de Hammamet.",
+    "texte": "Je pars plutôt de Hammamet.",
+    "en_cours": [
+     "Tunis",
+     "Sousse",
+     "court"
+    ],
+    "attendu": [
+     "Hammamet",
+     "Sousse",
+     "court"
+    ],
+    "obtenu": [
+     "Hammamet",
+     "Sousse",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st12",
+    "categorie": "depart",
+    "reference": "Et si je partais de Mahdia ?",
+    "texte": "Et si je partais de Mahdia ?",
+    "en_cours": [
+     "Sfax",
+     "Tunis",
+     "rapide"
+    ],
+    "attendu": [
+     "Mahdia",
+     "Tunis",
+     "rapide"
+    ],
+    "obtenu": [
+     "Mahdia",
+     "Tunis",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st13",
+    "categorie": "depart",
+    "reference": "Non, je suis à Sbeïtla.",
+    "texte": "Non, je suis à Sbeïtla.",
+    "en_cours": [
+     "Kasserine",
+     "Gafsa",
+     "rapide"
+    ],
+    "attendu": [
+     "Sbeïtla",
+     "Gafsa",
+     "rapide"
+    ],
+    "obtenu": [
+     "Kasserine",
+     "Sbeïtla",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st14",
+    "categorie": "depart",
+    "reference": "Modifie le point de départ : Zarzis.",
+    "texte": "Modifie le point de départ : Zarzis.",
+    "en_cours": [
+     "Médenine",
+     "Djerba",
+     "court"
+    ],
+    "attendu": [
+     "Zarzis",
+     "Djerba",
+     "court"
+    ],
+    "obtenu": [
+     "Zarzis",
+     "Djerba",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st15",
+    "categorie": "depart",
+    "reference": "Calcule depuis la gare de Sousse.",
+    "texte": "Calcule depuis la gare de Sousse.",
+    "en_cours": [
+     "Sahloul",
+     "Monastir",
+     "rapide"
+    ],
+    "attendu": [
+     "gare de Sousse",
+     "Monastir",
+     "rapide"
+    ],
+    "obtenu": [
+     "Sousse",
+     "Monastir",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st16",
+    "categorie": "remplacement",
+    "reference": "Remplace Tozeur par Kébili.",
+    "texte": "Remplace Tozeur par Kébili.",
+    "en_cours": [
+     "Tozeur",
+     "Nefta",
+     "rapide"
+    ],
+    "attendu": [
+     "Kébili",
+     "Nefta",
+     "rapide"
+    ],
+    "obtenu": [
+     "Kébili",
+     "Nefta",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st17",
+    "categorie": "remplacement",
+    "reference": "Mets Tabarka à la place de Jendouba.",
+    "texte": "Mets Tabarka à la place de Jendouba.",
+    "en_cours": [
+     "Béja",
+     "Jendouba",
+     "court"
+    ],
+    "attendu": [
+     "Béja",
+     "Tabarka",
+     "court"
+    ],
+    "obtenu": [
+     "Béja",
+     "Tabarka",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st18",
+    "categorie": "remplacement",
+    "reference": "Pas Tunis, Nabeul.",
+    "texte": "Pas Tunis, Nabeul.",
+    "en_cours": [
+     "Zaghouan",
+     "Tunis",
+     "rapide"
+    ],
+    "attendu": [
+     "Zaghouan",
+     "Nabeul",
+     "rapide"
+    ],
+    "obtenu": [
+     "Zaghouan",
+     "Nabeul",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st19",
+    "categorie": "deux_changements",
+    "reference": "Plutôt vers Sfax, avec le moins de kilomètres possible.",
+    "texte": "Plutôt vers Sfax, avec le moins de kilomètres possible.",
+    "en_cours": [
+     "Sousse",
+     "Mahdia",
+     "rapide"
+    ],
+    "attendu": [
+     "Sousse",
+     "Sfax",
+     "court"
+    ],
+    "obtenu": [
+     "Sousse",
+     "Sfax",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st20",
+    "categorie": "deux_changements",
+    "reference": "Pars de Mateur et prends le chemin le plus rapide.",
+    "texte": "Pars de Mateur et prends le chemin le plus rapide.",
+    "en_cours": [
+     "Bizerte",
+     "Béja",
+     "court"
+    ],
+    "attendu": [
+     "Mateur",
+     "Béja",
+     "rapide"
+    ],
+    "obtenu": [
+     "Mateur",
+     "Béja",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st21",
+    "categorie": "nouvelle_demande",
+    "reference": "Maintenant, trajet de Douz à Kébili par le plus court.",
+    "texte": "Maintenant, trajet de Douz à Kébili par le plus court.",
+    "en_cours": [
+     "Sousse",
+     "Tunis",
+     "rapide"
+    ],
+    "attendu": [
+     "Douz",
+     "Kébili",
+     "court"
+    ],
+    "obtenu": [
+     "Douz",
+     "Kébili",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st22",
+    "categorie": "nouvelle_demande",
+    "reference": "Comment aller de l'Ariana à La Goulette ?",
+    "texte": "Comment aller de l'Ariana à La Goulette ?",
+    "en_cours": [
+     "Gabès",
+     "Sfax",
+     "court"
+    ],
+    "attendu": [
+     "l'Ariana",
+     "La Goulette",
+     "rapide"
+    ],
+    "obtenu": [
+     "Gabès",
+     "La Goulette",
+     "court"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st23",
+    "categorie": "hors_sujet",
+    "reference": "Tu peux me chanter une chanson ?",
+    "texte": "Tu peux me chanter une chanson ?",
+    "en_cours": [
+     "Tunis",
+     "Sousse",
+     "court"
+    ],
+    "attendu": null,
+    "obtenu": null,
+    "correct": true
+   },
+   {
+    "id": "st24",
+    "categorie": "hors_sujet",
+    "reference": "D'accord, c'est parfait.",
+    "texte": "D'accord, c'est parfait.",
+    "en_cours": [
+     "Monastir",
+     "Sousse",
+     "rapide"
+    ],
+    "attendu": null,
+    "obtenu": null,
+    "correct": true
+   }
+  ]
+ },
+ "wer_synthese": "9.3 %",
+ "voix_synthese": {
+  "commandes_correctes": "16/24 (66.7 %)",
+  "par_categorie": {
+   "preference": "3/5 (60.0 %)",
+   "destination": "4/5 (80.0 %)",
+   "depart": "3/5 (60.0 %)",
+   "remplacement": "2/3 (66.7 %)",
+   "deux_changements": "2/2 (100.0 %)",
+   "nouvelle_demande": "0/2 (0.0 %)",
+   "hors_sujet": "2/2 (100.0 %)"
+  },
+  "mediane_s": 0.52,
+  "details": [
+   {
+    "id": "st01",
+    "categorie": "preference",
+    "reference": "Et par la route la plus courte ?",
+    "texte": "Et par la route la plus courte.",
+    "en_cours": [
+     "Monastir",
+     "Mahdia",
+     "rapide"
+    ],
+    "attendu": [
+     "Monastir",
+     "Mahdia",
+     "court"
+    ],
+    "obtenu": [
+     "Monastir",
+     "Mahdia",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st02",
+    "categorie": "preference",
+    "reference": "Non, le plus vite possible.",
+    "texte": "Non, le plus vite possible.",
+    "en_cours": [
+     "Tunis",
+     "Le Kef",
+     "court"
+    ],
+    "attendu": [
+     "Tunis",
+     "Le Kef",
+     "rapide"
+    ],
+    "obtenu": [
+     "Tunis",
+     "Le Kef",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st03",
+    "categorie": "preference",
+    "reference": "Donne-moi le trajet avec la distance minimale.",
+    "texte": "Donne-moi le trajet avec la distance minimale.",
+    "en_cours": [
+     "Jendouba",
+     "Béja",
+     "rapide"
+    ],
+    "attendu": [
+     "Jendouba",
+     "Béja",
+     "court"
+    ],
+    "obtenu": [
+     "Jendouba",
+     "Béja",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st04",
+    "categorie": "preference",
+    "reference": "Je suis en retard, change d'itinéraire.",
+    "texte": "Je suis en retard, change d'itinéraire.",
+    "en_cours": [
+     "Sousse",
+     "Sfax",
+     "court"
+    ],
+    "attendu": [
+     "Sousse",
+     "Sfax",
+     "rapide"
+    ],
+    "obtenu": null,
+    "correct": false
+   },
+   {
+    "id": "st05",
+    "categorie": "preference",
+    "reference": "Je veux économiser de l'essence, prends le moins long.",
+    "texte": "Je veux économiser de l'essence, prends le moins long.",
+    "en_cours": [
+     "Nabeul",
+     "Kélibia",
+     "rapide"
+    ],
+    "attendu": [
+     "Nabeul",
+     "Kélibia",
+     "court"
+    ],
+    "obtenu": [
+     "Nabeul",
+     "Kélibia",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st06",
+    "categorie": "destination",
+    "reference": "Finalement je vais à El Jem.",
+    "texte": "Finalement, je vais à Elgem.",
+    "en_cours": [
+     "Sousse",
+     "Kairouan",
+     "court"
+    ],
+    "attendu": [
+     "Sousse",
+     "El Jem",
+     "court"
+    ],
+    "obtenu": [
+     "Sousse",
+     "El Jem",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st07",
+    "categorie": "destination",
+    "reference": "Non, conduis-moi vers Bizerte.",
+    "texte": "Non, conduis-moi vers Bizerte.",
+    "en_cours": [
+     "Tunis",
+     "Hammamet",
+     "rapide"
+    ],
+    "attendu": [
+     "Tunis",
+     "Bizerte",
+     "rapide"
+    ],
+    "obtenu": [
+     "Tunis",
+     "Bizerte",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st08",
+    "categorie": "destination",
+    "reference": "Et pour l'aéroport de Monastir ?",
+    "texte": "Et pour l'aéroport de Monastir.",
+    "en_cours": [
+     "Msaken",
+     "Sousse",
+     "rapide"
+    ],
+    "attendu": [
+     "Msaken",
+     "aéroport de Monastir",
+     "rapide"
+    ],
+    "obtenu": [
+     "Msaken",
+     "Monastir",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st09",
+    "categorie": "destination",
+    "reference": "La destination, c'est Tataouine.",
+    "texte": "La destination, c'est Tataouine.",
+    "en_cours": [
+     "Gabès",
+     "Sfax",
+     "court"
+    ],
+    "attendu": [
+     "Gabès",
+     "Tataouine",
+     "court"
+    ],
+    "obtenu": [
+     "Gabès",
+     "Tataouine",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st10",
+    "categorie": "destination",
+    "reference": "Je me suis trompée, je dois arriver à la médina de Tunis.",
+    "texte": "Je me suis trompée, je dois arriver à la Medina de Tunis.",
+    "en_cours": [
+     "La Marsa",
+     "Carthage",
+     "rapide"
+    ],
+    "attendu": [
+     "La Marsa",
+     "médina de Tunis",
+     "rapide"
+    ],
+    "obtenu": [
+     "La Marsa",
+     "Medina de Tunis",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st11",
+    "categorie": "depart",
+    "reference": "Je pars plutôt de Hammamet.",
+    "texte": "Je pars plutôt de Hammamet.",
+    "en_cours": [
+     "Tunis",
+     "Sousse",
+     "court"
+    ],
+    "attendu": [
+     "Hammamet",
+     "Sousse",
+     "court"
+    ],
+    "obtenu": [
+     "Hammamet",
+     "Sousse",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st12",
+    "categorie": "depart",
+    "reference": "Et si je partais de Mahdia ?",
+    "texte": "Et si je partais de Mahdia ?",
+    "en_cours": [
+     "Sfax",
+     "Tunis",
+     "rapide"
+    ],
+    "attendu": [
+     "Mahdia",
+     "Tunis",
+     "rapide"
+    ],
+    "obtenu": [
+     "Mahdia",
+     "Tunis",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st13",
+    "categorie": "depart",
+    "reference": "Non, je suis à Sbeïtla.",
+    "texte": "Non, je suis Asbaïtla.",
+    "en_cours": [
+     "Kasserine",
+     "Gafsa",
+     "rapide"
+    ],
+    "attendu": [
+     "Sbeïtla",
+     "Gafsa",
+     "rapide"
+    ],
+    "obtenu": [
+     "Kasserine",
+     "Sbeïtla",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st14",
+    "categorie": "depart",
+    "reference": "Modifie le point de départ : Zarzis.",
+    "texte": "Modifie le point de départ, Arzi.",
+    "en_cours": [
+     "Médenine",
+     "Djerba",
+     "court"
+    ],
+    "attendu": [
+     "Zarzis",
+     "Djerba",
+     "court"
+    ],
+    "obtenu": [
+     "Zarzis",
+     "Djerba",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st15",
+    "categorie": "depart",
+    "reference": "Calcule depuis la gare de Sousse.",
+    "texte": "Calcule depuis la gare de Sousse.",
+    "en_cours": [
+     "Sahloul",
+     "Monastir",
+     "rapide"
+    ],
+    "attendu": [
+     "gare de Sousse",
+     "Monastir",
+     "rapide"
+    ],
+    "obtenu": [
+     "Sousse",
+     "Monastir",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st16",
+    "categorie": "remplacement",
+    "reference": "Remplace Tozeur par Kébili.",
+    "texte": "Remplace Tozer par Kebilly.",
+    "en_cours": [
+     "Tozeur",
+     "Nefta",
+     "rapide"
+    ],
+    "attendu": [
+     "Kébili",
+     "Nefta",
+     "rapide"
+    ],
+    "obtenu": [
+     "Kebili",
+     "Nefta",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st17",
+    "categorie": "remplacement",
+    "reference": "Mets Tabarka à la place de Jendouba.",
+    "texte": "Metabarca à la place de Jendouba.",
+    "en_cours": [
+     "Béja",
+     "Jendouba",
+     "court"
+    ],
+    "attendu": [
+     "Béja",
+     "Tabarka",
+     "court"
+    ],
+    "obtenu": [
+     "Béja",
+     "Tabarka",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st18",
+    "categorie": "remplacement",
+    "reference": "Pas Tunis, Nabeul.",
+    "texte": "Patunis, Nabeul.",
+    "en_cours": [
+     "Zaghouan",
+     "Tunis",
+     "rapide"
+    ],
+    "attendu": [
+     "Zaghouan",
+     "Nabeul",
+     "rapide"
+    ],
+    "obtenu": [
+     "Tunis",
+     "Nabeul",
+     "rapide"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st19",
+    "categorie": "deux_changements",
+    "reference": "Plutôt vers Sfax, avec le moins de kilomètres possible.",
+    "texte": "Plutôt vers Sfax, avec le moins de kilomètres possible.",
+    "en_cours": [
+     "Sousse",
+     "Mahdia",
+     "rapide"
+    ],
+    "attendu": [
+     "Sousse",
+     "Sfax",
+     "court"
+    ],
+    "obtenu": [
+     "Sousse",
+     "Sfax",
+     "court"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st20",
+    "categorie": "deux_changements",
+    "reference": "Pars de Mateur et prends le chemin le plus rapide.",
+    "texte": "Part de Matheur et prends le chemin le plus rapide.",
+    "en_cours": [
+     "Bizerte",
+     "Béja",
+     "court"
+    ],
+    "attendu": [
+     "Mateur",
+     "Béja",
+     "rapide"
+    ],
+    "obtenu": [
+     "Mateur",
+     "Béja",
+     "rapide"
+    ],
+    "correct": true
+   },
+   {
+    "id": "st21",
+    "categorie": "nouvelle_demande",
+    "reference": "Maintenant, trajet de Douz à Kébili par le plus court.",
+    "texte": "Maintenant, trajet de 12 à Kabili par le plus court.",
+    "en_cours": [
+     "Sousse",
+     "Tunis",
+     "rapide"
+    ],
+    "attendu": [
+     "Douz",
+     "Kébili",
+     "court"
+    ],
+    "obtenu": [
+     "Kebili",
+     "Tunis",
+     "court"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st22",
+    "categorie": "nouvelle_demande",
+    "reference": "Comment aller de l'Ariana à La Goulette ?",
+    "texte": "Comment aller de l'Ariana à la goulette ?",
+    "en_cours": [
+     "Gabès",
+     "Sfax",
+     "court"
+    ],
+    "attendu": [
+     "l'Ariana",
+     "La Goulette",
+     "rapide"
+    ],
+    "obtenu": [
+     "Gabès",
+     "Goulette",
+     "court"
+    ],
+    "correct": false
+   },
+   {
+    "id": "st23",
+    "categorie": "hors_sujet",
+    "reference": "Tu peux me chanter une chanson ?",
+    "texte": "Tu peux me chanter une chanson.",
+    "en_cours": [
+     "Tunis",
+     "Sousse",
+     "court"
+    ],
+    "attendu": null,
+    "obtenu": null,
+    "correct": true
+   },
+   {
+    "id": "st24",
+    "categorie": "hors_sujet",
+    "reference": "D'accord, c'est parfait.",
+    "texte": "D'accord, c'est parfait.",
+    "en_cours": [
+     "Monastir",
+     "Sousse",
+     "rapide"
+    ],
+    "attendu": null,
+    "obtenu": null,
+    "correct": true
+   }
+  ]
+ }
+}
