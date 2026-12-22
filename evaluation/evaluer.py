@@ -10,6 +10,7 @@ import statistics
 import subprocess
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -110,38 +111,53 @@ def evaluer_comprehension(phrases: list[dict], temps: dict) -> dict | str:
                               for c in categories}, "details": details}
 
 
-def evaluer_itineraires(phrases: list[dict], temps: dict) -> dict:
-    """Compare les deux préférences sur chaque couple de lieux annoté (premier candidat retenu)."""
-    details = []
+def localiser(phrases: list[dict]) -> list[tuple]:
+    """Géocode chaque couple de lieux annoté : [(phrase, durée, (départ, arrivée) ou erreur)]."""
+    sortie = []
     with tempfile.TemporaryDirectory() as dossier:
         config.CACHE_GEOCODAGE = Path(dossier) / "geo.json"  # temps réels, sans l'ancien cache
         for p in phrases:
             if not (p["depart"] and p["destination"]):
                 continue
-            t = temps[p["id"]]
-            ligne = {"id": p["id"], "trajet": f"{p['depart']} → {p['destination']}"}
-            details.append(ligne)
+            t = {}
             try:
                 with chrono(t, "geocodage"):
-                    a = geocodage.chercher(p["depart"])[0]
-                    b = geocodage.chercher(p["destination"])[0]
-                ligne["adresses"] = [a.adresse, b.adresse]
-                with chrono(t, "itineraire"):
-                    demande = itineraire.calculer(a, b, p["preference"])
-                r = itineraire.calculer(a, b, RAPIDE)
-                c = itineraire.calculer(a, b, COURT)
-                with chrono(t, "synthese"):
-                    synthese.synthetiser(
-                        instructions.texte_a_lire(demande.itineraires[0], p["destination"]))
+                    lieux = tuple(geocodage.chercher(p[c])[0] for c in CHAMPS[:2])
             except ErreurRouteAssist as e:
-                ligne["erreur"] = str(e)
-                continue
-            r0, c0 = r.itineraires[0], c.itineraires[0]
-            ligne |= {"rapide_km": round(r0.distance / 1000, 2), "rapide_min": round(r0.duree / 60, 1),
-                      "court_km": round(c0.distance / 1000, 2), "court_min": round(c0.duree / 60, 1),
-                      "osrm_local": not (r.avertissement or c.avertissement),
-                      "conforme": c0.distance <= r0.distance * 1.001 + 5
-                      and r0.duree <= c0.duree * 1.001 + 5}
+                lieux = e
+            sortie.append((p, t["geocodage"], lieux))
+    return sortie
+
+
+def evaluer_itineraires(localises: list[tuple], temps: dict) -> dict:
+    """Compare les deux préférences sur chaque trajet (premier candidat retenu pour chaque lieu)."""
+    details = []
+    for p, duree, lieux in localises:
+        t = temps[p["id"]]
+        t["geocodage"] = duree
+        ligne = {"id": p["id"], "trajet": f"{p['depart']} → {p['destination']}"}
+        details.append(ligne)
+        try:
+            if isinstance(lieux, ErreurRouteAssist):
+                raise lieux
+            a, b = lieux
+            ligne["adresses"] = [a.adresse, b.adresse]
+            with chrono(t, "itineraire"):
+                demande = itineraire.calculer(a, b, p["preference"])
+            r = itineraire.calculer(a, b, RAPIDE)
+            c = itineraire.calculer(a, b, COURT)
+            with chrono(t, "synthese"):
+                synthese.synthetiser(
+                    instructions.texte_a_lire(demande.itineraires[0], p["destination"]))
+        except ErreurRouteAssist as e:
+            ligne["erreur"] = str(e)
+            continue
+        r0, c0 = r.itineraires[0], c.itineraires[0]
+        ligne |= {"rapide_km": round(r0.distance / 1000, 2), "rapide_min": round(r0.duree / 60, 1),
+                  "court_km": round(c0.distance / 1000, 2), "court_min": round(c0.duree / 60, 1),
+                  "osrm_local": not (r.avertissement or c.avertissement),
+                  "conforme": c0.distance <= r0.distance * 1.001 + 5
+                  and r0.duree <= c0.duree * 1.001 + 5}
     ok = [d for d in details if "erreur" not in d]
     return {"trajets_calcules": part("erreur" not in d for d in details),
             "preferences_respectees": part(d["conforme"] for d in ok),
@@ -214,15 +230,19 @@ def main():
     print("Transcription…", flush=True)
     if synth or reel:
         transcription.charger_modele(config.WHISPER_MODELE)
-    audio_synthese = evaluer_audio(synth, temps)
-    audio_reel = evaluer_audio(reel, sans_chrono)
+    # Le géocodage attend le réseau, Whisper occupe le processeur : ils se gênent peu.
+    with ThreadPoolExecutor(1) as fond:
+        localises = fond.submit(localiser, phrases)
+        audio_synthese = evaluer_audio(synth, temps)
+        audio_reel = evaluer_audio(reel, sans_chrono)
+        localises = localises.result()
     print("Itinéraires…", flush=True)
     maintenant = datetime.now()
     rapport = {"date": maintenant.strftime("%d/%m/%Y %H:%M"),
                "modeles": {"whisper": config.WHISPER_MODELE, "ollama": config.OLLAMA_MODELE},
                "materiel": materiel(), "audio_synthese": audio_synthese, "audio_reel": audio_reel,
-               "comprehension": comp, "itineraires": evaluer_itineraires(phrases, temps),
-               "temps": resumer_temps(temps)}
+               "comprehension": comp, "itineraires": evaluer_itineraires(localises, temps),
+               "temps": resumer_temps(temps), "temps_par_phrase": temps}
     base = config.RACINE / "evaluation" / "resultats" / f"rapport_{maintenant:%Y-%m-%d_%H%M}"
     base.with_suffix(".json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1), "utf-8")
     base.with_suffix(".md").write_text(en_markdown(rapport), "utf-8")

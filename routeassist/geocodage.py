@@ -84,6 +84,15 @@ def _convertir(brut: dict) -> Lieu:
                 float(brut["lat"]), float(brut["lon"]), brut.get("type", ""))
 
 
+def _villes_dabord(bruts: list[dict]) -> list[dict]:
+    """« Tataouine » désigne la ville, pas le centre du gouvernorat, situé en plein désert.
+    Le gouvernorat est retiré si une localité existe ; la délégation passe après elle."""
+    if not any(b.get("category") == "place" for b in bruts):
+        return bruts
+    bruts = [b for b in bruts if b.get("addresstype") != "state"]
+    return sorted(bruts, key=lambda b: b.get("addresstype") == "state_district")
+
+
 def _garder(bruts: list[dict], gare_ferroviaire: bool) -> list[Lieu]:
     lieux, vus = [], set()
     for b in bruts:
@@ -110,7 +119,10 @@ def chercher(lieu: str, maximum: int = 5) -> list[Lieu]:
     if cle in cache:
         return [Lieu(**x) for x in cache[cle]][:maximum]
     for requete in variantes(lieu):
-        trouves = _garder(_interroger(requete), requete.startswith("railway station "))
+        bruts = _interroger(requete)
+        if not _mots(lieu) & {"gouvernorat", "delegation"}:
+            bruts = _villes_dabord(bruts)
+        trouves = _garder(bruts, requete.startswith("railway station "))
         if trouves:
             cache = _lire_cache()
             cache[cle] = [asdict(x) for x in trouves]

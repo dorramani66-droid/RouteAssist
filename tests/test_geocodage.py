@@ -51,6 +51,16 @@ def test_ambiguite_conservee_et_doublons_fusionnes(monkeypatch):
     assert len(g.chercher("Sahloul")) == 2
 
 
+def test_ville_avant_gouvernorat(monkeypatch):
+    region = brut("Gouvernorat X", "boundary", "administrative") | {"addresstype": "state"}
+    zone = brut("Délégation X", "boundary", "administrative") | {"addresstype": "state_district"}
+    simuler(monkeypatch, {"X": [region, zone, brut("X")], "Y": [region],
+                          "gouvernorat X": [region, brut("X")]})
+    assert [x.nom for x in g.chercher("X")] == ["X", "Délégation X"]
+    assert [x.nom for x in g.chercher("Y")] == ["Gouvernorat X"]  # rien de mieux
+    assert g.chercher("gouvernorat X")[0].nom == "Gouvernorat X"
+
+
 def test_cache(monkeypatch):
     appels = simuler(monkeypatch, {"Sfax": [brut("Sfax")]})
     assert g.chercher("Sfax") == g.chercher(" SFAX ")
@@ -86,5 +96,7 @@ def test_lieux_reels(monkeypatch):
     print(gare)
     assert gare[0].type in ("station", "halt") and abs(gare[0].lat - 35.83) < 0.03
     assert len(g.chercher("Sahloul")) >= 2
+    tataouine = g.chercher("Tataouine")[0]
+    assert abs(tataouine.lat - 32.93) < 0.05  # la ville, pas le gouvernorat (31,73)
     with pytest.raises(LieuIntrouvable):
         g.chercher("Zzqxville")
