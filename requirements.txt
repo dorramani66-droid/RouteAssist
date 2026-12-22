@@ -4,11 +4,11 @@ streamlit-folium==0.28.1
 streamlit-geolocation==0.0.10
 faster-whisper==1.2.1
 ctranslate2==4.9.4
-av==19.1.0
+av==18.1.1  # la version 19 est incompatible avec faster-whisper 1.2.1
 numpy==2.5.5
 requests==2.34.2
 python-dotenv==1.2.4
-pyttsx3==2.99
 pywin32==312
 sounddevice==0.5.6
 pytest==9.2.0
+osmium==4.4.0  # seulement pour osrm/extraire_lexique.py

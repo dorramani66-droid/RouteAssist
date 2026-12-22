@@ -1,0 +1,16 @@
+{
+  "base": {
+    "phrases": 24,
+    "wer": 0.1508,
+    "lieux_corrects": "23/37",
+    "temps_median_s": 1.09,
+    "temps_max_s": 4.28
+  },
+  "small": {
+    "phrases": 24,
+    "wer": 0.0714,
+    "lieux_corrects": "29/37",
+    "temps_median_s": 3.2,
+    "temps_max_s": 3.9
+  }
+}
