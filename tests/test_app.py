@@ -138,3 +138,25 @@ def test_suite_hors_sujet_ne_change_rien(app, monkeypatch):
     ecrire(app, "merci")
     assert "pas compris" in erreurs(app)
     assert app.text_input(key="destination").value == "Tunis" and app.metric
+
+
+def test_trajets_identiques_signales(app):
+    ecrire(app)
+    assert any("aussi le plus court" in m.value for m in app.markdown)
+    assert app.radio(key="choix_trajet").options[0].startswith("Plus rapide et plus court")
+
+
+def test_ecart_et_choix_entre_rapide_et_court(app, monkeypatch):
+    def calculer(a, b, p):
+        distance, duree = (10000, 1800) if p == "court" else (12500, 900)
+        return Resultat([Itineraire(distance, duree, [(a.lat, a.lon), (distance, 0)],
+                                    [Etape("arrive", "", "", 0)])], p)
+    monkeypatch.setattr(itineraire, "calculer", calculer)
+    ecrire(app)
+    assert not erreurs(app)
+    assert any("2,5 km de moins, mais prend 15 minutes de plus" in m.value for m in app.markdown)
+    assert [o.split(" :")[0] for o in app.radio(key="choix_trajet").options] == \
+        ["Plus court", "Plus rapide"]  # la préférence demandée d'abord
+    assert app.metric[0].value == "10,0 km"
+    app.radio(key="choix_trajet").set_value(1).run()
+    assert app.metric[0].value == "12,5 km"

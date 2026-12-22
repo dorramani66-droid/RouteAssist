@@ -119,13 +119,19 @@ def km(trajet) -> str:
     return f"{trajet.distance / 1000:.1f} km".replace(".", ",")
 
 
+def nom_trajet(resultat, i: int) -> str:
+    if i == resultat.rapide:
+        return "Plus rapide et plus court" if i == resultat.court else "Plus rapide"
+    return "Plus court" if i == resultat.court else f"Itinéraire {i + 1}"
+
+
 def afficher_trajet():
     depart = choisir_lieu("Départ", etat.lieux["departs"], "choix_depart")
     arrivee = choisir_lieu("Destination", etat.lieux["arrivees"], "choix_arrivee")
     cle = (depart, arrivee, etat.preference)
     if etat.calcul is None or etat.calcul[0] != cle:
         with st.spinner("Calcul de l'itinéraire…"):
-            resultat = tenter(itineraire.calculer, *cle)
+            resultat = tenter(itineraire.comparer, *cle)
         etat.pop("choix_trajet", None)
         etat.calcul = (cle, resultat) if resultat else None
     if etat.calcul is None:
@@ -133,12 +139,12 @@ def afficher_trajet():
     resultat = etat.calcul[1]
     if resultat.avertissement:
         st.warning(resultat.avertissement)
-    trajets = resultat.itineraires
+    trajets = resultat.trajets
     choisi = 0
     if len(trajets) > 1:
         choisi = st.radio(
             "Itinéraire", range(len(trajets)), key="choix_trajet", horizontal=True,
-            format_func=lambda i: f"{i + 1} : {km(trajets[i])}, "
+            format_func=lambda i: f"{nom_trajet(resultat, i)} : {km(trajets[i])}, "
                                   f"{instructions.duree_lisible(trajets[i].duree)}")
     trajet = trajets[choisi]
     a, b, c = st.columns(3)
@@ -147,8 +153,14 @@ def afficher_trajet():
     c.metric("Préférence", PREFERENCES[resultat.preference])
     st.caption("Durée calculée sans le trafic en temps réel.")
 
-    st_folium(carte.creer_carte(depart, arrivee, trajets, choisi), height=450,
-              use_container_width=True, returned_objects=[], key="carte")
+    ecart = instructions.texte_ecart(resultat)
+    if ecart:
+        st.markdown(f"**{ecart}**")
+    st_folium(carte.creer_carte(depart, arrivee, trajets, choisi, resultat.rapide, resultat.court),
+              height=450, use_container_width=True, returned_objects=[], key="carte")
+    if ecart and resultat.rapide != resultat.court:
+        st.caption("Trait bleu : plus rapide. Pointillé orange : plus court."
+                   + (" Gris : autres itinéraires." if len(trajets) > 2 else ""))
 
     if st.button("Écouter les instructions", icon=":material/volume_up:"):
         with st.spinner("Préparation de la voix…"):
